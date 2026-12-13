@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Better poster starter (landscape)</title>
+<!--
+  Starter layout following Mike Morrison's #betterposter zones:
+  Silent Presenter (left) | Main finding billboard (center) | Ammo bar (right).
+  This is an original template, not one of Morrison's. His are at https://osf.io/6ua4k/
+
+  How to use:
+  1. Replace every [BRACKETED] text.
+  2. Change the four colors in :root to colors taken from your own work
+     (institution, subject, key figure). Keep one accent only.
+  3. Open in Chrome or Edge, Print, "Save as PDF", margins None, background graphics on.
+  Size: 1920 x 1080 px (16:9) for screen sharing. For print, change --w and --h
+  and the @page size to your conference's size, then scale fonts up.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --billboard: #23443A;   /* dominant color: take it from your work */
+    --ground:    #EFEDE6;   /* neutral paper */
+    --ink:       #1B1D1C;   /* text */
+    --accent:    #D9733F;   /* ONE accent, only where the finding is */
+    --muted:     #5B5F5C;
+    --rule:      #C9C5BA;
+    --w: 1920px; --h: 1080px;
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #888; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster {
+    width: var(--w); height: var(--h); margin: 0 auto; background: var(--ground); color: var(--ink);
+    font-family: "Public Sans", sans-serif; display: grid;
+    grid-template-columns: 430px 1fr 430px; gap: 0;
+  }
+  .side { padding: 44px 40px; display: flex; flex-direction: column; gap: 22px; }
+  .side h2 { font-family: Archivo, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .04em;
+             margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .side p, .side li { font-size: 16px; line-height: 1.45; margin: 0; }
+  .side ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+  .title { font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.12; margin: 0; }
+  .authors { color: var(--muted); font-size: 16px; line-height: 1.4; }
+  .billboard { background: var(--billboard); color: #fff; padding: 64px 64px 48px; display: flex; flex-direction: column; gap: 40px; }
+  .finding { font-family: Archivo, sans-serif; font-weight: 500; font-size: 58px; line-height: 1.08; letter-spacing: -.01em; margin: 0; }
+  .finding b { font-weight: 800; color: var(--accent); }
+  .figure { background: var(--ground); color: var(--ink); padding: 28px 32px 20px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .figure .fig-title { font-weight: 700; font-size: 20px; margin: 0; }
+  .bars { flex: 1; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 2px solid var(--ink); padding: 0 40px; }
+  .bar { width: 120px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 700; font-size: 20px; }
+  .bar span.fill { display: block; width: 100%; background: #9A9D98; }
+  .bar.key span.fill { background: var(--accent); }
+  .labels { display: flex; justify-content: space-around; padding: 0 40px; font-size: 17px; font-weight: 600; }
+  .labels span { width: 120px; text-align: center; }
+  .note { font-size: 14px; color: var(--muted); margin: 0; }
+  .link { display: flex; align-items: center; gap: 20px; font-size: 18px; }
+  .link a { color: #fff; font-weight: 700; }
+  .qr { width: 96px; height: 96px; border: 2px dashed rgba(255,255,255,.6); display: grid; place-items: center; font-size: 12px; text-align: center; }
+  .slot { border: 1px dashed var(--rule); min-height: 180px; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--muted); font-size: 15px; }
+  .foot { margin-top: auto; font-size: 14px; color: var(--muted); line-height: 1.4; }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- SILENT PRESENTER: the study in brief, for people who don't stop to talk -->
+  <section class="side" aria-label="Silent presenter">
+    <div>
+      <h1 class="title">[Academic title of your paper]</h1>
+      <p class="authors"><strong>[Author name]</strong>, [Affiliation]<br>[Co-authors, supervisor]</p>
+    </div>
+    <div>
+      <h2>Question</h2>
+      <p>[One or two sentences: what was unknown, and what you asked.]</p>
+    </div>
+    <div>
+      <h2>Methods</h2>
+      <ul>
+        <li><strong>Data:</strong> [who or what, how many]</li>
+        <li><strong>Design:</strong> [experiment, survey, model comparison]</li>
+        <li><strong>Measure:</strong> [main outcome and metric]</li>
+        <li><strong>Analysis:</strong> [test or model, uncertainty]</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Results</h2>
+      <ul>
+        <li>[Key number with interval]</li>
+        <li>[Second result]</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Limitations</h2>
+      <ul>
+        <li>[The biggest honest limit]</li>
+        <li>[Another]</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MAIN FINDING BILLBOARD: readable from 3 m, bold words carry the message -->
+  <section class="billboard" aria-label="Main finding">
+    <p class="finding">[Your main finding as one plain sentence, with the <b>two to four key words</b> in bold and <b>a number</b> if you have one].</p>
+
+    <div class="figure">
+      <p class="fig-title">[Chart title that states the takeaway]</p>
+      <div class="bars">
+        <div class="bar"><span>[40]</span><span class="fill" style="height:160px"></span></div>
+        <div class="bar"><span>[45]</span><span class="fill" style="height:180px"></span></div>
+        <div class="bar key"><span>[72]</span><span class="fill" style="height:288px"></span></div>
+      </div>
+      <div class="labels"><span>[Group A]</span><span>[Group B]</span><span>[Your result]</span></div>
+      <p class="note">[What the units are, sample size. Grey = context, accent = the result that proves the sentence.]</p>
+    </div>
+
+    <div class="link">
+      <div class="qr">[QR code<br>~5 in for print]</div>
+      <p style="margin:0">Full paper: <a href="#">[doi.org/your-paper]</a><br><span style="opacity:.8">For screen sessions, keep the link and drop the QR.</span></p>
+    </div>
+  </section>
+
+  <!-- AMMO BAR: what you point at during conversations -->
+  <section class="side" aria-label="Ammo bar">
+    <div>
+      <h2>[Extra figure or table]</h2>
+      <div class="slot">[Figure you'll use when someone asks "how about X?"]</div>
+    </div>
+    <div>
+      <h2>Why it happens</h2>
+      <ul>
+        <li>[Mechanism or explanation]</li>
+        <li>[Robustness check]</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Likely questions</h2>
+      <ul>
+        <li><strong>[Question]</strong> [Short answer]</li>
+        <li><strong>[Question]</strong> [Short answer]</li>
+      </ul>
+    </div>
+    <p class="foot">[Key references, 2–3 max] · [Funding, acknowledgements] · [Email or profile]</p>
+  </section>
+
+</main>
+</body>
+</html>

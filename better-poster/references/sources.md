@@ -1,0 +1,32 @@
+# Sources
+
+The #betterposter method and its templates are the work of **Mike Morrison, PhD**. This skill only summarizes and builds on his public material. Please watch his videos and use his templates directly.
+
+## Mike Morrison's own material
+- Video, Generation 1 (March 2019): *How to create a better research poster in less time (#betterposter Generation 1)*. https://www.youtube.com/watch?v=1RwJbhkCA58
+- Video, Generation 2 (July 2020): *How to create a better research poster in less time (#betterposter Generation 2)*. https://www.youtube.com/watch?v=SYk29tnxASs
+- Templates on the Open Science Framework (OSF):
+  - Landscape: https://osf.io/ef53g/
+  - Portrait: https://osf.io/g6xsm/
+  - Latest template collection: https://osf.io/6ua4k/
+- Interview with The Publication Plan (2020): https://thepublicationplan.com/2020/08/25/what-is-the-optimal-design-for-a-scientific-poster-insights-from-the-founder-of-the-betterposter-movement/
+- Q&A with the Center for Open Science: https://cos.io/blog/researcher-qa-poster-project
+- Podcasts: Everything Hertz, "Improving the scientific poster (with Mike Morrison)" (2019); PolicyViz episode 165 (2019).
+
+## Studies and coverage
+- ScienceUX, *A step in the right direction: Billboard-style posters preferred overall at two conferences, but should include more methods and limitations*: https://scienceux.org/articles/billboard-posters-preferred
+- Inside Higher Ed (2019), on the movement and its critics: https://www.insidehighered.com/news/2019/06/24/theres-movement-better-scientific-posters-are-they-really-better
+- NPR (2019), *To save the science poster, researchers want to kill it and start over*: https://www.npr.org/sections/health-shots/2019/06/11/729314248/to-save-the-science-poster-researchers-want-to-kill-it-and-start-over
+- Michigan State University news (2019): https://msutoday.msu.edu/news/2019/research-presentation-guide-goes-viral
+
+## Community adaptations and critiques
+- MIT CommLab, *Towards an "#evenbetterposter"*: https://mitcommlab.mit.edu/be/2023/09/27/toward-an-evenbetterposter-improving-the-betterposter-template/
+- APA's #BetterPoster template ("Wonkville"): https://convention.apa.org/blog/rethinking-the-science-poster
+- LaTeX templates: https://www.overleaf.com/latex/templates/better-poster-for-scientific-presentation/xpcssnwsgwqp and https://www.overleaf.com/latex/templates/better-portrait-poster-template/rnfzsnvbhxgr
+- Zen Faulkes, *Better Posters* blog (long-running poster design blog that has discussed the format): https://betterposters.blogspot.com/
+
+## UX principles Morrison cites (Nielsen Norman Group)
+- Inverted pyramid (need to know before nice to know)
+- Minimize cognitive load
+- Interaction cost
+- Plain language
