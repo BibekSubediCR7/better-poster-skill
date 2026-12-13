@@ -70,8 +70,12 @@ cp -r better-poster ~/.claude/skills/
 cp -r better-poster .claude/skills/
 ```
 
-### Other agents
-`better-poster/SKILL.md` is plain Markdown. Any assistant that reads instruction files can use it.
+### Other AI agents and chatbots (ChatGPT, Gemini, Copilot, Cursor, and others)
+The skill is plain Markdown, so it works anywhere you can give an AI a file or instructions:
+
+- **Quickest:** download [`better-poster/SKILL.md`](better-poster/SKILL.md) and upload it to the chat, or paste its text, then ask for your poster.
+- **Everything:** download the whole repo as a zip (green **Code** button → **Download ZIP**) and upload it. The zip is well under 1 MB, far below the usual 25 MB upload limit, so it fits in most AI tools. This includes the references, checklist and template.
+- **Coding agents:** put the `better-poster/` folder in your project and point the agent to `SKILL.md` (for example in `AGENTS.md` or your rules file).
 
 ## Use it
 
