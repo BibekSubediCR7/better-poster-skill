@@ -4,7 +4,7 @@ A Claude skill that helps you make research posters people actually read, using 
 
 Give it your paper, abstract or results. It writes one plain-language main finding, lays out the rest of the poster around it, keeps the text sounding like you, avoids the "made by AI" look, and checks the result against a 16-point audit.
 
-> **Credit.** The #betterposter idea, its layouts and its principles come from **[Mike Morrison, PhD](https://www.youtube.com/watch?v=1RwJbhkCA58)**. This repo is an independent, unofficial skill built from his public videos, templates and interviews. It is not made or endorsed by him. If the method helps you, watch his videos and use his [original templates on OSF](https://osf.io/6ua4k/).
+> **Credit.** The #betterposter idea, its layouts and its principles come from **[Mike Morrison, PhD](https://www.youtube.com/watch?v=1RwJbhkCA58)**. This repo is an independent, unofficial skill built from his public videos, templates and interviews. It is not made or endorsed by him. If the method helps you, watch his videos and use his official templates, free under CC0, at **[betterposter.scienceux.org](https://betterposter.scienceux.org/)**.
 
 ---
 
@@ -39,9 +39,24 @@ And the four principles behind it (Generation 2, 2020):
 
 Full details: [`better-poster/references/morrison-method.md`](better-poster/references/morrison-method.md)
 
+## Six layouts to choose from
+
+![The six poster layouts](better-poster/assets/layouts-overview.png)
+
+| # | Layout | Shape and size | Best for |
+|---|---|---|---|
+| 1 | Classic Landscape | 54 × 36 in, 3:2 | Most research; the default |
+| 2 | Classic Portrait | A0, 33.1 × 46.8 in | Text-rich work, tall boards |
+| 3 | Presenter | Landscape, any size | Talking people through it |
+| 4 | Hero figure | Either | One figure carries the result |
+| 5 | Multiple findings | Either | 2–3 truly parallel results |
+| 6 | Screen 16:9 | 1920 × 1080 px | Virtual sessions and ePosters |
+
+Layouts 1–3 are based on the three official layouts on Morrison's site, [betterposter.scienceux.org](https://betterposter.scienceux.org/), with the same names and sizes. Layouts 4 and 5 come from his Generation 2 video. The templates in this repo are original starter versions in HTML that print to PDF at true size; his own `.pptx` and `.svg` files are on his site. Wireframes and sizing rules: [`layouts.md`](better-poster/references/layouts.md).
+
 ## What the skill does
 
-1. **Collects what it needs:** paper, conference, size, print or screen, output format.
+1. **Asks a few quick questions first:** layout, size, print or screen, audience, output format and colors. It shows the layout picture with them. Every question can be skipped; it uses sensible defaults and tells you which.
 2. **Writes the main finding first:** 5–10 candidate sentences, scoped honestly to the evidence.
 3. **Picks one supporting figure** and says how to redraw it for distance.
 4. **Humanizes the text:** no hype words, no em dashes, no AI-style phrasing. It uses a humanizer skill if you have one.
@@ -96,17 +111,26 @@ better-poster/
 │   ├── morrison-method.md           background, versions, evidence, critiques
 │   ├── checklist.md                 16-point poster audit
 │   └── sources.md                   links to Morrison's videos, templates and studies
+│   ├── layouts.md                   the six layouts: sizes, wireframes, when to use each
 └── assets/
-    └── template-landscape.html      starter poster (1920×1080, prints to PDF)
+    ├── layouts-overview.png         picture of all six layouts
+    ├── template-classic-landscape.html    54 × 36 in
+    ├── template-classic-portrait.html     A0
+    ├── template-presenter.html            48 × 27 in
+    ├── template-hero-figure.html          54 × 36 in
+    ├── template-multiple-findings.html    54 × 36 in
+    └── template-screen-16x9.html          1920 × 1080 px
 examples/
 └── main-finding-rewrites.md         before/after title rewrites
 ```
 
-## Starter template
+## Starter templates
 
-[`better-poster/assets/template-landscape.html`](better-poster/assets/template-landscape.html) is an original, editable layout following Morrison's three zones. Open it in a browser, replace the bracketed text, and print to PDF. It is not one of Morrison's templates; his are on [OSF](https://osf.io/6ua4k/).
+Each layout has an editable HTML template in [`better-poster/assets/`](better-poster/assets/). Open one in Chrome or Edge, replace the bracketed text, change the four colors at the top to colors from your own work, then **Print → Save as PDF** (margins: none, background graphics: on). The PDF comes out at true poster size, ready for a print shop.
 
-![Preview of the starter template](docs/template-preview.png)
+These are original templates, not Morrison's files. For PowerPoint or Illustrator versions, use his official templates at [betterposter.scienceux.org](https://betterposter.scienceux.org/).
+
+![Preview of the screen template](docs/template-preview.png)
 
 ## Honest limits
 
@@ -120,10 +144,10 @@ Ideas, fixes and examples are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
-- **Mike Morrison, PhD**: creator of #betterposter, its layouts and its principles. [Generation 1 video](https://www.youtube.com/watch?v=1RwJbhkCA58), [Generation 2 video](https://www.youtube.com/watch?v=SYk29tnxASs), [templates](https://osf.io/6ua4k/).
+- **Mike Morrison, PhD**: creator of #betterposter, its layouts and its principles. [Official site and templates](https://betterposter.scienceux.org/), [Generation 1 video](https://www.youtube.com/watch?v=1RwJbhkCA58), [Generation 2 video](https://www.youtube.com/watch?v=SYk29tnxASs).
 - Community work this skill learned from: the APA, Cochrane, MIT CommLab (#evenbetterposter), the LaTeX template authors, and the researchers who studied the format. Full list in [CREDITS.md](CREDITS.md).
 - Skill written by **[Bibek Subedi](https://github.com/BibekSubediCR7)**.
 
 ## License
 
-The skill text and template in this repo are under the [MIT License](LICENSE). Mike Morrison's videos and templates are not included here and remain under their own terms.
+The skill text and templates in this repo are under the [MIT License](LICENSE). Mike Morrison's official templates are not included here; they are free under CC0 on [his site](https://betterposter.scienceux.org/). His videos remain under their own terms.

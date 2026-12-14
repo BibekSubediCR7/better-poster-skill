@@ -38,6 +38,10 @@ Morrison's response to feedback from the first year:
   4. Plain language over jargon.
 - He has said that first reactions were roughly 70% positive, and that after the changes about 90% of people liked the newer designs.
 
+## The official site today
+
+Morrison's ScienceUX group now hosts the method at https://betterposter.scienceux.org/. It offers three layouts, all free under CC0: Classic Portrait (A0, PowerPoint), Classic Landscape (54 × 36 in, PowerPoint) and Presenter (landscape, vector SVG for Illustrator, Inkscape or Figma). It also has a starter kit, the videos, an eye-tracking study, a community gallery, and accessibility guidance: main takeaway above 72 pt, text contrast of at least 4.5:1, and a QR code that can link to a screen-reader-friendly summary, an audio description and SVG plots. See `layouts.md`.
+
 ## Virtual posters
 
 For online sessions he advised clickable links instead of QR codes, since scanning adds friction on a screen, and suggested that virtual posters deserve their own formats, such as scrolling or swipe-through designs. He also experimented with augmented reality, for example pointing a phone at a poster to see a 3D model.

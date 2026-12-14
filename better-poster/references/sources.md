@@ -3,6 +3,8 @@
 The #betterposter method and its templates are the work of **Mike Morrison, PhD**. This skill only summarizes and builds on his public material. Please watch his videos and use his templates directly.
 
 ## Mike Morrison's own material
+- **Official #betterposter site** (ScienceUX): https://betterposter.scienceux.org/ : three layouts (Classic Portrait A0 `.pptx`, Classic Landscape 54 × 36 in `.pptx`, Presenter `.svg`), all designed by Morrison and released under CC0 1.0; a starter kit; videos; a community gallery. Layout pages: https://betterposter.scienceux.org/layouts/classic , https://betterposter.scienceux.org/layouts/classic-landscape , https://betterposter.scienceux.org/layouts/presenter
+- ScienceUX, *Accessible poster sessions*: https://betterposter.scienceux.org/learn/accessible-poster-sessions
 - Video, Generation 1 (March 2019): *How to create a better research poster in less time (#betterposter Generation 1)*. https://www.youtube.com/watch?v=1RwJbhkCA58
 - Video, Generation 2 (July 2020): *How to create a better research poster in less time (#betterposter Generation 2)*. https://www.youtube.com/watch?v=SYk29tnxASs
 - Templates on the Open Science Framework (OSF):

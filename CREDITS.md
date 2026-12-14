@@ -5,9 +5,10 @@
 
 - Generation 1 video (2019): https://www.youtube.com/watch?v=1RwJbhkCA58
 - Generation 2 video (2020): https://www.youtube.com/watch?v=SYk29tnxASs
-- Templates: https://osf.io/6ua4k/ (latest), https://osf.io/ef53g/ (landscape), https://osf.io/g6xsm/ (portrait)
+- Official site and templates (CC0): https://betterposter.scienceux.org/
+- Older template archive on OSF: https://osf.io/6ua4k/
 
-This repository is an independent, unofficial skill. It summarizes his public material in its own words and is not affiliated with or endorsed by him. No video content or template files of his are copied here.
+This repository is an independent, unofficial skill. It summarizes his public material in its own words and is not affiliated with or endorsed by him. No video content or template files of his are copied here. The starter templates in `better-poster/assets/` are original layouts based on his published zone structure.
 
 ## Community work
 - **American Psychological Association**: APA #BetterPoster template, with "Wonkville" in place of "Ammo bar".

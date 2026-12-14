@@ -9,7 +9,7 @@ A skill for making research posters the #betterposter way, the approach created 
 
 Use it whenever someone wants to make, rewrite, convert (paper → poster), or review a research poster, physical or virtual.
 
-Read `references/morrison-method.md` for the full background and `references/checklist.md` for the audit list. Use `assets/template-landscape.html` as a starting layout when an HTML/PDF poster is wanted.
+Read `references/morrison-method.md` for the full background, `references/layouts.md` for the layout menu, and `references/checklist.md` for the audit list. Starter templates for each layout are in `assets/` (see Step 8). Morrison's own official templates are free (CC0) at https://betterposter.scienceux.org/.
 
 ## 1. The idea in brief
 
@@ -65,17 +65,33 @@ Material you point at during conversations: extra figures and tables, statistics
 | Deep reader | 5 min+ | Methods, Ammo bar, the paper via QR/link, a talk with you |
 
 ### Layouts
-- **Landscape (classic, Morrison's preferred):** Silent Presenter | billboard | Ammo bar.
-- **Portrait:** title band on top, main finding band across the middle, details below. Don't let empty space become the eye-catcher.
-- **Generation 2 variants:** a large central figure under the finding; two or three short findings, each with its figure, when results are genuinely parallel; a quote-style finding for case studies and qualitative work.
-- Always check the conference's required size and orientation first.
+Six options, with wireframes and sizes in `references/layouts.md` and a picture of all six in `assets/layouts-overview.png`:
+
+1. **Classic Landscape** (official; 54 × 36 in, 3:2): Silent Presenter | billboard | Ammo bar. The default.
+2. **Classic Portrait** (official; A0): title band, big finding band, figure, then the two sidebars stacked side by side below.
+3. **Presenter** (official; landscape): big finding on the left, high-contrast figures and a briefing panel on the right, for talking people through it.
+4. **Hero figure** (Generation 2): one line of finding over one large figure.
+5. **Multiple findings** (Generation 2): two or three finding sentences, each with its own figure, only when results are truly parallel.
+6. **Screen 16:9**: Classic zones at 1920 × 1080 px for virtual sessions, with links instead of QR.
+
+A quote-style finding also works for case studies and qualitative work. Always check the conference's required size and orientation first.
 
 ## 3. Workflow
 
-### Step 1: Gather (ask only for what is missing)
-- The paper, abstract or results.
-- Conference, audience (specialist or mixed), size and orientation, print or screen, any required branding.
-- Output: PowerPoint (Morrison's own templates are PowerPoint), LaTeX (community `betterposter` classes), HTML/PDF (start from `assets/template-landscape.html`), Figma, Canva, or just the text.
+### Step 1: Ask a few questions first (all optional)
+Before building, ask the user these questions in one go. Use a multiple-choice question tool if the agent has one (for example AskUserQuestion); otherwise ask in one short message. Show the layout menu with them: the picture `assets/layouts-overview.png` if images can be shown, else the table from `references/layouts.md`. Say they can skip any question.
+
+Skip a question if the user already answered it or attached material that answers it. Ask once; never send a second round. If they skip or don't reply, use the default and say which defaults you used.
+
+| Question | Choices | Default if unanswered |
+|---|---|---|
+| 1. Which layout? | Classic Landscape · Classic Portrait · Presenter · Hero figure · Multiple findings · Screen 16:9 | Classic Landscape for print; Screen 16:9 for virtual |
+| 2. Print or screen, and what size? | Conference size (ask them to paste it) · 54 × 36 in · A0 portrait · 48 × 36 in · 1920 × 1080 screen | The chosen layout's official size |
+| 3. Who is the audience? | Specialists in my subfield · Mixed scientific audience · General public | Mixed scientific audience |
+| 4. What output? | PowerPoint · LaTeX · HTML/PDF · Figma · Canva steps · Text only | HTML/PDF (or the Design/Slides tool the agent has) |
+| 5. Colors? | My institution's colors (give them) · Take them from my main figure · Choose for me | Choose from the subject and key figure (Step 7) |
+
+Also make sure you have the paper, abstract or results. That one is required: if it's missing, ask for it.
 
 ### Step 2: Write the main finding first
 This is the real work. Draft 5–10 candidates, then refine with the user.
@@ -136,7 +152,18 @@ Basics:
 **Self-check:** would a viewer guess "made with AI"? Look for gradients, teal and orange or purple palettes, rounded cards everywhere, emoji or bullet icons, one generic sans font throughout, three identical columns, hype words. Fix each one.
 
 ### Step 8: Build
-Build at the real print size (for example 48×36 in, or A0 841×1189 mm) or at screen size (1920×1080) for virtual sessions. For code-built formats, render a preview image and look at it before delivering. Leave clear placeholders for real figures, links and QR codes.
+Build at the size from Step 1. Starter templates (original layouts, HTML that prints to PDF at true size):
+
+| Layout | Template |
+|---|---|
+| Classic Landscape | `assets/template-classic-landscape.html` (54 × 36 in) |
+| Classic Portrait | `assets/template-classic-portrait.html` (A0) |
+| Presenter | `assets/template-presenter.html` (48 × 27 in, 16:9) |
+| Hero figure | `assets/template-hero-figure.html` (54 × 36 in) |
+| Multiple findings | `assets/template-multiple-findings.html` (54 × 36 in) |
+| Screen 16:9 | `assets/template-screen-16x9.html` (1920 × 1080 px) |
+
+For PowerPoint or Illustrator/Figma, point the user to Morrison's official files at https://betterposter.scienceux.org/ (CC0) and give them the filled-in text by zone. To change a template's size, edit the `@page` size and the `.poster` width and height together. For code-built formats, render a preview image and look at it before delivering. Leave clear placeholders for real figures, links and QR codes.
 
 ### Step 9: Audit
 Run `references/checklist.md` and report fixes, the main finding first.
