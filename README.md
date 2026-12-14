@@ -89,8 +89,9 @@ cp -r better-poster .claude/skills/
 ### Other AI agents and chatbots (ChatGPT, Gemini, Copilot, Cursor, and others)
 The skill is plain Markdown, so it works anywhere you can give an AI a file or instructions:
 
-- **Quickest:** download [`better-poster/SKILL.md`](better-poster/SKILL.md) and upload it to the chat, or paste its text, then ask for your poster.
-- **Everything:** download the whole repo as a zip (green **Code** button → **Download ZIP**) and upload it. The zip is well under 1 MB, far below the usual 25 MB upload limit, so it fits in most AI tools. This includes the references, checklist and template.
+- **Quickest:** download [`better-poster/SKILL.md`](better-poster/SKILL.md) and upload it to the chat, or paste its text, then ask for your poster. This alone is enough to get the method, the questions, the writing and design rules, and the audit. It just won't have the HTML templates and reference files.
+- **Full skill (recommended):** download `better-poster.zip` from the [Releases](../../releases) page (about 0.3 MB) and upload it. It has `SKILL.md` plus the references, checklist, layout picture and all seven templates, and fits easily under the usual 25 MB upload limit.
+- **Not the whole repo zip:** the green **Code → Download ZIP** includes Morrison's original template files and is about 57 MB, too big for most AI chat uploads. Use it only if you want his PowerPoint and SVG files on your computer.
 - **Coding agents:** put the `better-poster/` folder in your project and point the agent to `SKILL.md` (for example in `AGENTS.md` or your rules file).
 
 ## Use it
