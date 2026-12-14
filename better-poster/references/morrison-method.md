@@ -38,9 +38,16 @@ Morrison's response to feedback from the first year:
   4. Plain language over jargon.
 - He has said that first reactions were roughly 70% positive, and that after the changes about 90% of people liked the newer designs.
 
-## The official site today
+## The official site and template kit today
 
-Morrison's ScienceUX group now hosts the method at https://betterposter.scienceux.org/. It offers three layouts, all free under CC0: Classic Portrait (A0, PowerPoint), Classic Landscape (54 × 36 in, PowerPoint) and Presenter (landscape, vector SVG for Illustrator, Inkscape or Figma). It also has a starter kit, the videos, an eye-tracking study, a community gallery, and accessibility guidance: main takeaway above 72 pt, text contrast of at least 4.5:1, and a QR code that can link to a screen-reader-friendly summary, an audio description and SVG plots. See `layouts.md`.
+Morrison's ScienceUX group hosts the method at https://betterposter.scienceux.org/. Its "latest templates" kit (generated 2026-09-01) contains four templates, all dedicated to the public domain under CC0 1.0:
+
+- **Classic Portrait** (`classic-v1-en.pptx`, A0), by Mike Morrison.
+- **Classic Landscape** (`classic-landscape-v1-en.pptx`, 54 × 36 in), by Mike Morrison. This is a 32-slide pack: the Presenter, Figure Hero, Data Art and Original layouts; tips (add a key figure, on-theme backgrounds, "hat" icons, left-align long punchlines); a gallery of real posters; community mods (R Markdown, LaTeX, #butterposter, the "L" layout, a middle-ground poster by Andrew R. Smith); translations; QR code help; the research behind the design; a layout FAQ; and his design philosophy.
+- **Doctors Without Borders Portrait** (`doctors-without-borders-portrait-v2-en.pptx`, A0), by Mike Morrison, Rieke Schäfer and Michael Lai, with a filled-in example.
+- **Presenter Layout** (`presenter-v1-en.svg`, vector), by Mike Morrison.
+
+The kit also has an accessibility checklist: takeaway headline at least 72 pt; body text 24–28 pt sans-serif; lines under 65 characters; contrast at least 4.5:1; never color alone; colorblind-safe palettes; QR code at least 2.5 × 2.5 in at eye level, linking to an accessible HTML summary, the PDF and high-resolution SVG figures. Print at 300 DPI. See `layouts.md` for each layout's measured structure.
 
 ## Virtual posters
 

@@ -5,93 +5,71 @@
 <title>Better poster: Classic Portrait</title>
 <!--
   better-poster starter: Classic Portrait (A0)
-  Title band, main finding band, full-width figure, then Silent Presenter and Ammo bar side by side.
-  Original template following Mike Morrison's #betterposter zones. Not one of his files:
-  his official templates (CC0) are at https://betterposter.scienceux.org/
+  Layout follows: Classic Portrait, classic-v1-en.pptx (Mike Morrison, CC0)
+  The original #betterposter templates are by Mike Morrison and are public domain (CC0 1.0).
+  Official files: https://betterposter.scienceux.org/  (also in this repo's official-templates/ folder)
+  This HTML version was rebuilt from those files for the better-poster skill.
 
   How to use:
-  1. Replace every [BRACKETED] text. Keep the main finding to one sentence.
-  2. Change the colors in :root to colors taken from your own work. Keep ONE accent.
+  1. Replace every [BRACKETED] text. The headline is ONE plain-language sentence: a takeaway, not a title.
+  2. Swap the placeholder boxes for your real figures (<img src="your-figure.png">).
   3. Size: A0, 841 x 1189 mm (33.1 x 46.8 in). To change it, edit @page size AND .poster width/height together.
-  4. Open in Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
-     The PDF comes out at true print size.
+  4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
+     The PDF comes out at true print size. Print shops: 300 DPI.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --billboard: #23443A;  /* dominant color: take it from your work */
-    --ground:    #EFEDE6;  /* neutral paper */
-    --ink:       #1B1D1C;
-    --accent:    #D9733F;  /* ONE accent, only where the finding is */
-    --muted:     #5B5F5C;
-    --rule:      #C9C5BA;
-    --context:   #9A9D98;  /* grey for context bars */
-  }
   @page { size: 841mm 1189mm; margin: 0; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .poster { width: 841mm; height: 1189mm; margin: 0 auto; background: var(--ground); color: var(--ink);
-            font-family: "Public Sans", sans-serif; font-size: 30pt; line-height: 1.4; overflow: hidden; }
-  h1, h2, h3, p, ul { margin: 0; }
-  .title { font-family: Archivo, sans-serif; font-weight: 800; font-size: 62pt; line-height: 1.1; }
-  .authors { color: var(--muted); }
-  .side { display: flex; flex-direction: column; gap: 0.7in; padding: 1.3in; }
-  .side h2, .panel h2 { font-family: Archivo, sans-serif; font-weight: 700; font-size: 34pt; letter-spacing: .03em;
-               padding-bottom: .25em; margin-bottom: .35em; border-bottom: 2pt solid var(--rule); }
-  .side ul, .panel ul { padding-left: 1.1em; display: flex; flex-direction: column; gap: .25em; }
-  .billboard { background: var(--billboard); color: #fff; padding: 1.3in; display: flex; flex-direction: column; gap: 0.7in; }
-  .finding { font-family: Archivo, sans-serif; font-weight: 500; font-size: 118pt; line-height: 1.07; letter-spacing: -.01em; }
-  .finding b { font-weight: 800; color: var(--accent); }
-  .figure { background: var(--ground); color: var(--ink); padding: 0.8in; display: flex; flex-direction: column; gap: .4em; flex: 1; min-height: 0; }
-  .fig-title { font-weight: 700; }
-  .bars { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 3pt solid var(--ink); }
-  .bar { width: 18%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .2em; font-weight: 700; }
-  .bar i { display: block; width: 100%; background: var(--context); }
-  .bar.key i { background: var(--accent); }
-  .labels { display: flex; justify-content: space-around; font-weight: 600; }
-  .labels span { width: 18%; text-align: center; }
-  .note { color: var(--muted); font-size: .75em; }
-  .link { display: flex; align-items: center; gap: .8em; }
-  .qr { width: 5in; height: 5in; flex-shrink: 0; border: 3pt dashed rgba(255,255,255,.7); display: grid; place-items: center; text-align: center; font-size: .7em; padding: .5em; }
-  .on-light .qr { border-color: var(--muted); color: var(--muted); }
-  .slot { border: 2pt dashed var(--rule); display: grid; place-items: center; text-align: center; color: var(--muted); padding: 1em; flex: 1; min-height: 4in; }
-  .foot { margin-top: auto; color: var(--muted); font-size: .8em; }
+  .poster { width: 841mm; height: 1189mm; margin: 0 auto; position: relative; overflow: hidden; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
+  .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
+
+  .poster { width: 841mm; height: 1189mm; display: flex; flex-direction: column; font-family: Inter, "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
+  .band { background: #262626; color: #fff; height: 8.3in; padding: 1.3in 2.6in 0 1.95in; flex-shrink: 0; }
+  .band h1 { font-size: 113pt; font-weight: 800; line-height: 1.25; }
+  .body { flex: 1; min-height: 0; padding: .7in 1.7in 0 1.95in; display: flex; flex-direction: column; gap: .75in; font-size: 42pt; line-height: 1.5; }
+  .title { font-size: 62pt; font-style: italic; font-weight: 300; }
+  .box { background: #F2F2F2; padding: .55in .45in; }
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3in; }
+  .results p { font-size: 42pt; line-height: 1.45; margin-bottom: .3in; min-height: 2.6in; }
+  .card { height: 7.4in; background: #fff; border: 2pt solid #E6E6E6; padding: .5in; display: flex; }
+  .card .ph { flex: 1; }
+  .mhead { display: flex; align-items: center; gap: .45in; }
+  .mhead h2 { font-size: 76pt; font-weight: 400; margin-right: .3in; }
+  .tag { color: #fff; font-size: 36pt; padding: .1in .45in; border-radius: .15in; }
+  .methods { height: 9.2in; border: 2pt solid #E6E6E6; padding: .6in; display: grid; grid-template-columns: 1fr 1fr; gap: 1in; font-size: 36pt; }
+  .step { display: flex; flex-direction: column; gap: .3in; }
+  .step p { display: flex; gap: .3in; align-items: flex-start; }
+  .num { background: #262626; color: #fff; width: 1in; height: 1in; border-radius: .15in; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+  .step .ph { flex: 1; }
+  .foot { background: #262626; color: #fff; height: 3.64in; flex-shrink: 0; margin-top: .9in; display: flex; align-items: center; gap: 1in; padding: 0 1.9in; font-size: 62pt; }
+  .foot .qr { width: 3.4in; height: 3.4in; margin-top: -1.2in; }
+  .foot .logo { margin-left: auto; width: 3.3in; height: 2.2in; background: transparent; border-color: #777; color: #aaa; font-size: 20pt; }
+
 </style>
 </head>
 <body>
-<main class="poster" style="display:flex;flex-direction:column">
-  <header class="side" style="padding-bottom:0.6in">
-    <h1 class="title">[Academic title of your paper]</h1>
-    <p class="authors"><strong>[Author name]</strong>, [Affiliation] · [Co-authors]</p>
-  </header>
-  <section class="billboard" aria-label="Main finding" style="flex-direction:row;align-items:flex-end;gap:1in">
-    <div style="flex:1"><p class="finding">[Your main finding as one plain sentence, with the <b>two to four key words</b> in bold and <b>a number</b> if you have one].</p></div>
-    <div class="qr">[QR code, about 5 in wide]</div>
-  </section>
-  <section style="height:13in;padding:0.9in 1.3in 0;display:flex"><div class="figure">
-      <p class="fig-title">[Chart title that states the takeaway]</p>
-      <div class="bars">
-        <div class="bar"><span>[40]</span><i style="height:45%"></i></div>
-        <div class="bar"><span>[45]</span><i style="height:50%"></i></div>
-        <div class="bar key"><span>[72]</span><i style="height:82%"></i></div>
-      </div>
-      <div class="labels"><span>[Group A]</span><span>[Group B]</span><span>[Your result]</span></div>
-      <p class="note">[Units, sample size. Grey = context, accent = the result that proves the sentence.]</p>
-    </div></section>
-  <section style="display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0">
-    <div class="side" aria-label="Silent presenter">
-      <div><h2>Question</h2><p>[What was unknown, and what you asked.]</p></div>
-      <div><h2>Methods</h2><ul><li><strong>Data:</strong> [who or what, how many]</li><li><strong>Design:</strong> [design]</li><li><strong>Analysis:</strong> [test or model]</li></ul></div>
-      <div><h2>Results</h2><ul><li>[Key number with interval]</li><li>[Second result]</li></ul></div>
-      <div><h2>Limitations</h2><ul><li>[The biggest honest limit]</li></ul></div>
-    </div>
-    <div class="side" aria-label="Ammo bar">
-      <div style="display:flex;flex-direction:column;flex:1;min-height:0"><h2>[Extra figure or table]</h2><div class="slot">[Figure for conversations]</div></div>
-      <div><h2>Likely questions</h2><ul><li><strong>[Question]</strong> [Short answer]</li></ul></div>
-      <p class="foot">[Key references] · [Funding] · [Contact]</p>
-    </div>
-  </section>
+<main class="poster">
+  <header class="band"><h1>[Teach people what you learned in 5 seconds (takeaway, not title)]</h1></header>
+  <div class="body">
+    <p class="title">[Title goes here: Investigating the dynamics of X on Y.]</p>
+    <p class="box"><strong>Background:</strong> [One or two sentences that orient people to your study's context and problem.]</p>
+    <section class="results">
+      <div><p>[Result 1: Quickly explain what the graph shows. Help people think.]</p><div class="card"><div class="ph">[Figure 1]</div></div></div>
+      <div><p>[Result 2: Big figures are easier to skim at a distance, and more accessible.]</p><div class="card"><div class="ph">[Figure 2]</div></div></div>
+    </section>
+    <div class="mhead"><h2>Methods</h2><span class="tag" style="background:#F68B1F">[Survey]</span><span class="tag" style="background:#662D91">[Longitudinal]</span></div>
+    <section class="methods">
+      <div class="step"><p><span class="num">1</span><span>[What happens in step 1.]</span></p><div class="ph">[Diagram]</div></div>
+      <div class="step"><p><span class="num">2</span><span>[What happens in step 2.]</span></p><div class="ph">[Diagram]</div></div>
+    </section>
+    <p class="box"><strong>Limitation:</strong> [An "anti-takeaway": the main threat to how far your result generalizes.]</p>
+  </div>
+  <footer class="foot"><div class="qr">[QR code]</div><p><b>[First]</b> [Last], [Author 2], [Author 3]</p><div class="ph logo">[Logo]</div></footer>
 </main>
 </body>
 </html>

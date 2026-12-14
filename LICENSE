@@ -22,5 +22,8 @@ SOFTWARE.
 
 ---
 
-Note: the #betterposter method is the work of Mike Morrison. His videos and
-templates are not included in this repository and remain under their own terms.
+Note: the #betterposter method is the work of Mike Morrison. The MIT license above
+covers this repository's own text and HTML templates. The files in
+official-templates/ are Mike Morrison's (the Doctors Without Borders portrait
+with Rieke Schäfer and Michael Lai), dedicated to the public domain under CC0 1.0;
+see official-templates/LICENSE-CC0-1.0.txt. His videos remain under their own terms.

@@ -9,7 +9,7 @@ Thanks for helping make posters better.
 - **Templates:** new starter layouts in `better-poster/assets/` that follow the design rules in `SKILL.md` (no gradients, no rounded cards everywhere, colors from the work).
 
 ## Rules
-- Credit Mike Morrison for anything that comes from his material. Don't copy his template files or video content into the repo; link to them.
+- Credit Mike Morrison for anything that comes from his material. Keep `official-templates/` exactly as he published it; to update it, replace the files with the newest kit from https://betterposter.scienceux.org/. Don't copy his video content; link to it.
 - Write plainly: short sentences, no hype words, no em dashes.
 - Keep `SKILL.md` focused. Long background goes in `better-poster/references/`.
 - If you change the skill's behavior, add a line to `CHANGELOG.md`.

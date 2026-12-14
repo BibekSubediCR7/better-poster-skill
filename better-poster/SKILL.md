@@ -5,11 +5,11 @@ description: Design, write, or critique academic and research conference posters
 
 # Better Poster
 
-A skill for making research posters the #betterposter way, the approach created by **Mike Morrison, PhD** (organizational psychologist and UX researcher). This skill is an independent, unofficial guide built from his public videos, templates and interviews. It is not made or endorsed by him. See `references/sources.md`.
+A skill for making research posters the #betterposter way, the approach created by **Mike Morrison, PhD** (organizational psychologist and UX researcher). This skill is an independent, unofficial guide built from his public videos, interviews and his official templates, which he dedicated to the public domain (CC0). It is not made or endorsed by him. See `references/sources.md`.
 
 Use it whenever someone wants to make, rewrite, convert (paper → poster), or review a research poster, physical or virtual.
 
-Read `references/morrison-method.md` for the full background, `references/layouts.md` for the layout menu, and `references/checklist.md` for the audit list. Starter templates for each layout are in `assets/` (see Step 8). Morrison's own official templates are free (CC0) at https://betterposter.scienceux.org/.
+Read `references/morrison-method.md` for the full background, `references/layouts.md` for the layout menu, and `references/checklist.md` for the audit list. Starter templates for each layout are in `assets/` (see Step 8). Morrison's own official files are free (CC0) at https://betterposter.scienceux.org/ and are copied in the repo's `official-templates/` folder.
 
 ## 1. The idea in brief
 
@@ -44,17 +44,21 @@ His templates are a starting point. Version 1 (2019) was a deliberate reset to t
 
 ### B. Silent Presenter bar (left side)
 Presents the work while you are busy or away. On the left because presenters usually stand on the right.
-- Academic title, authors, affiliations.
-- Short Background, Question, Methods, Results, Conclusion as skimmable bullets with bold lead-ins. Well under about 500 words.
+- Academic title, presenter, authors, affiliations. Bold the first name of whoever presents in person; never split a name across two lines.
+- Short Background ("Who cares?" in the fastest, most brutal way), Question, Methods, Results, Conclusion as skimmable bullets with bold lead-ins. Well under about 500 words.
+- No color in the sidebars except inside graphs and figures; color there pulls eyes away from the center (Morrison's template notes).
+- Never below 28 pt at print size; if there's spare space, make the text bigger until it fills.
 - Methods shown visually where possible (flow diagram, sample size, measures).
 - Limitations.
 
 ### C. Ammo bar (right side)
-Material you point at during conversations: extra figures and tables, statistics, robustness checks, answers to likely questions, short references, acknowledgements, funding, contact. Some groups renamed it (APA's version calls it "Wonkville").
+Material you point at during conversations: extra figures and tables, correlation tables, statistics, robustness checks, extra nuance you worry about leaving out, answers to likely questions, short references, acknowledgements, funding, contact, logo. Morrison's note: "Keep it messy! This section is just for you." Some groups renamed it (APA's version calls it "Wonkville").
 
 ### D. QR code or link
 - Points to the full paper or preprint, plus data, code, slides and contact.
-- Print: Morrison reduced it to about 5 inches (13 cm), scannable from about 4 ft. Label it and test it before printing.
+- Print: at least 2.5 × 2.5 in, high contrast, at eye level (official checklist); the official templates use about 3–4 in, and a 2019 update used about 5 in for scanning from about 4 ft. Label it ("Take a picture to download the full paper") and test it before printing.
+- For accessibility, link to an accessible HTML summary, the PDF and high-resolution SVG figures. A multi-link page can hold the paper, poster and contact details.
+- If one graph or picture really matters, move the QR code to the Silent Presenter and put the graph in the middle (Morrison's FAQ).
 - Screen or ePoster: use clickable links instead of a QR code. Virtual posters can use their own formats (scrolling, flip-through, animation).
 
 ### Design for three kinds of visitor
@@ -65,14 +69,15 @@ Material you point at during conversations: extra figures and tables, statistics
 | Deep reader | 5 min+ | Methods, Ammo bar, the paper via QR/link, a talk with you |
 
 ### Layouts
-Six options, with wireframes and sizes in `references/layouts.md` and a picture of all six in `assets/layouts-overview.png`:
+Seven options. Layouts 1–6 follow Morrison's official files (CC0); wireframes, measured sizes, fonts and colors are in `references/layouts.md`, and a picture of all seven is in `assets/layouts-overview.png`:
 
-1. **Classic Landscape** (official; 54 × 36 in, 3:2): Silent Presenter | billboard | Ammo bar. The default.
-2. **Classic Portrait** (official; A0): title band, big finding band, figure, then the two sidebars stacked side by side below.
-3. **Presenter** (official; landscape): big finding on the left, high-contrast figures and a briefing panel on the right, for talking people through it.
-4. **Hero figure** (Generation 2): one line of finding over one large figure.
-5. **Multiple findings** (Generation 2): two or three finding sentences, each with its own figure, only when results are truly parallel.
-6. **Screen 16:9**: Classic zones at 1920 × 1080 px for virtual sessions, with links instead of QR.
+1. **Classic Landscape** (the original; 54 × 36 in): Silent Presenter | dark billboard with a left-aligned finding, key figure and QR | Ammo bar. The default.
+2. **Classic Portrait** (A0): dark takeaway band on top, title, background box, two results with takeaway lines over figures, methods with tags and numbered steps, limitation box, dark footer with QR and authors.
+3. **Portrait v2** (A0; made with Doctors Without Borders by Morrison, Rieke Schäfer and Michael Lai): navy takeaway band with poster number, title and background box, two figures each with a takeaway above, "Methods & Additional Results" with small linked figures, limitations box, footer.
+4. **Presenter** (about 3:2, vector): takeaway and an illustration in a tinted left panel; four figures on the right, each with its own takeaway sentence. For walking people through results.
+5. **Figure Hero** (54 × 36 in): narrow sidebar with presenter, background, methods flowchart and extra results; a dark band with the takeaway; one hero figure filling the rest.
+6. **Data Art** (54 × 36 in): one striking visualization, a short title, credit and QR.
+7. **Screen 16:9** (added by this skill): Classic zones at 1920 × 1080 px for virtual sessions, with links instead of QR.
 
 A quote-style finding also works for case studies and qualitative work. Always check the conference's required size and orientation first.
 
@@ -85,8 +90,10 @@ Skip a question if the user already answered it or attached material that answer
 
 | Question | Choices | Default if unanswered |
 |---|---|---|
-| 1. Which layout? | Classic Landscape · Classic Portrait · Presenter · Hero figure · Multiple findings · Screen 16:9 | Classic Landscape for print; Screen 16:9 for virtual |
+| 1. Which layout? | Classic Landscape · Classic Portrait · Portrait v2 · Presenter · Figure Hero · Data Art · Screen 16:9 | Classic Landscape for print; Screen 16:9 for virtual |
 | 2. Print or screen, and what size? | Conference size (ask them to paste it) · 54 × 36 in · A0 portrait · 48 × 36 in · 1920 × 1080 screen | The chosen layout's official size |
+
+If the question tool allows only four choices per question, offer the four most likely layouts (Classic Landscape, Classic Portrait, Presenter, Screen 16:9) and mention the others in the question text.
 | 3. Who is the audience? | Specialists in my subfield · Mixed scientific audience · General public | Mixed scientific audience |
 | 4. What output? | PowerPoint · LaTeX · HTML/PDF · Figma · Canva steps · Text only | HTML/PDF (or the Design/Slides tool the agent has) |
 | 5. Colors? | My institution's colors (give them) · Take them from my main figure · Choose for me | Choose from the subject and key figure (Step 7) |
@@ -105,7 +112,9 @@ This is the real work. Draft 5–10 candidates, then refine with the user.
 See `examples/main-finding-rewrites.md` for before/after pairs.
 
 ### Step 3: Pick the one supporting figure
-The single chart that proves the sentence, redrawn for distance: large labels, labels on the data instead of a legend, the accent color only on the part that proves the claim, no gridlines or decoration, a takeaway title on the chart.
+The single chart that proves the sentence, redrawn for distance: large labels, labels on the data instead of a legend, the accent color only on the part that proves the claim, no gridlines or decoration.
+
+Every figure on the poster gets a **takeaway above it**: a sentence saying what to learn, not a label. "Shows happiness going up", not "Happiness over time" (Morrison's Portrait v2). A caption below is optional. People look at the top-left first, so the most important figure goes there in portrait layouts. Photos of data collection or results are quick to read and powerful.
 
 ### Step 4: Humanize every word
 All copy (finding, sidebars, captions, pitch scripts) should read like the researcher wrote it. If a humanizer skill is available (for example `humanizer`), load it and apply it to every text block. Either way, apply these rules:
@@ -137,33 +146,36 @@ Basics:
 - Slightly muted tones look designed. Fully saturated primaries look like a template.
 
 **Type with character.**
-- Don't put Inter, Roboto, Poppins or Montserrat on everything. Pick a pairing that fits the field, such as IBM Plex Sans, Source Sans 3, Work Sans, Public Sans or Archivo for the billboard, or a serif like Source Serif 4, Literata or Fraunces for humanities and social science. For Devanagari and other scripts, use a family that covers them (Noto Sans Devanagari, Mukta, Hind).
+- Morrison's own templates use Lato, Segoe UI and Noto Sans; keeping a template's font is fine. When choosing fresh, don't put Inter, Roboto, Poppins or Montserrat on everything. Pick a pairing that fits the field, such as IBM Plex Sans, Source Sans 3, Work Sans, Public Sans or Archivo for the billboard, or a serif like Source Serif 4, Literata or Fraunces for humanities and social science. For Devanagari and other scripts, use a family that covers them (Noto Sans Devanagari, Mukta, Hind).
 - Tight line spacing on the big sentence (1.05–1.15), normal on body text (1.35–1.5).
 - Emphasize with weight and color, not underlines, highlight boxes or capitals.
 - One heading style, used the same way everywhere. Few all-caps labels.
 
 **Layout without the dashboard look.**
-- No identical rounded cards around every block, no pill-shaped tags, no icon on every bullet, no emoji, no colored left-border cards.
+- No identical rounded cards around every block, no decorative pill tags or colored left-border cards added just for style, no icon on every bullet, no emoji. (Elements that are part of Morrison's layouts, such as method-type tags in Classic Portrait or the takeaway rules in Portrait v2, are fine.)
 - Small or no corner rounding. Separate sections with thin rules and white space.
 - Let one element dominate. Asymmetry is fine. Not everything needs a box.
 - Charts plain and editorial: labels on the data, no 3D, no rounded bar tops, thin axes, grey for context and the accent only on what proves the claim.
-- Real content only: no stock photos, AI illustrations or decorative icons standing in for data.
+- Real content only: no stock photos, AI illustrations or decorative icons standing in for data. Morrison does suggest one meaningful "hat" icon or illustration that reinforces the finding at a glance, and an on-theme background photo if text contrast stays high.
+- If the takeaway runs more than two lines, left-align it; centered text is slower to read.
+- Morrison's design notes: design is about directing attention, not making things pretty; good design feels like problem-solving; deleting things is a good sign; "when it looks too simple to represent the amount of time you put into it, you're done."
 
 **Self-check:** would a viewer guess "made with AI"? Look for gradients, teal and orange or purple palettes, rounded cards everywhere, emoji or bullet icons, one generic sans font throughout, three identical columns, hype words. Fix each one.
 
 ### Step 8: Build
-Build at the size from Step 1. Starter templates (original layouts, HTML that prints to PDF at true size):
+Build at the size from Step 1. HTML starter templates, rebuilt from Morrison's official files, print to PDF at true size:
 
-| Layout | Template |
-|---|---|
-| Classic Landscape | `assets/template-classic-landscape.html` (54 × 36 in) |
-| Classic Portrait | `assets/template-classic-portrait.html` (A0) |
-| Presenter | `assets/template-presenter.html` (48 × 27 in, 16:9) |
-| Hero figure | `assets/template-hero-figure.html` (54 × 36 in) |
-| Multiple findings | `assets/template-multiple-findings.html` (54 × 36 in) |
-| Screen 16:9 | `assets/template-screen-16x9.html` (1920 × 1080 px) |
+| Layout | HTML template | Official file (in `official-templates/` of the repo, and on his site) |
+|---|---|---|
+| Classic Landscape | `assets/template-classic-landscape.html` (54 × 36 in) | `classic-landscape-v1-en.pptx`, slide 6 |
+| Classic Portrait | `assets/template-classic-portrait.html` (A0) | `classic-v1-en.pptx` |
+| Portrait v2 | `assets/template-portrait-v2.html` (A0) | `doctors-without-borders-portrait-v2-en.pptx` |
+| Presenter | `assets/template-presenter.html` (54 × 36 in) | `presenter-v1-en.svg` |
+| Figure Hero | `assets/template-figure-hero.html` (54 × 36 in) | `classic-landscape-v1-en.pptx`, slide 4 |
+| Data Art | `assets/template-data-art.html` (54 × 36 in) | `classic-landscape-v1-en.pptx`, slide 5 |
+| Screen 16:9 | `assets/template-screen-16x9.html` (1920 × 1080 px) | (none) |
 
-For PowerPoint or Illustrator/Figma, point the user to Morrison's official files at https://betterposter.scienceux.org/ (CC0) and give them the filled-in text by zone. To change a template's size, edit the `@page` size and the `.poster` width and height together. For code-built formats, render a preview image and look at it before delivering. Leave clear placeholders for real figures, links and QR codes.
+For PowerPoint, Keynote, Illustrator, Inkscape or Figma, use Morrison's official file for the layout and give the user the filled-in text by zone. If you can edit `.pptx` files, you can fill his file directly. Print at 300 DPI. To change a template's size, edit the `@page` size and the `.poster` width and height together. For code-built formats, render a preview image and look at it before delivering. Leave clear placeholders for real figures, links and QR codes.
 
 ### Step 9: Audit
 Run `references/checklist.md` and report fixes, the main finding first.

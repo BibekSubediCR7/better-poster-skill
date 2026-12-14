@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Better poster: Figure Hero</title>
+<!--
+  better-poster starter: Figure Hero
+  Layout follows: Figure Hero, slide 4 of classic-landscape-v1-en.pptx (Mike Morrison, CC0)
+  The original #betterposter templates are by Mike Morrison and are public domain (CC0 1.0).
+  Official files: https://betterposter.scienceux.org/  (also in this repo's official-templates/ folder)
+  This HTML version was rebuilt from those files for the better-poster skill.
+
+  How to use:
+  1. Replace every [BRACKETED] text. The headline is ONE plain-language sentence: a takeaway, not a title.
+  2. Swap the placeholder boxes for your real figures (<img src="your-figure.png">).
+  3. Size: 54 x 36 in. To change it, edit @page size AND .poster width/height together.
+  4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
+     The PDF comes out at true print size. Print shops: 300 DPI.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: 54in 36in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { width: 54in; height: 36in; margin: 0 auto; position: relative; overflow: hidden; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
+  .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
+
+  .poster { width: 54in; height: 36in; display: grid; grid-template-columns: 13.7in 1fr; font-family: Inter, "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
+  .side { padding: 1.9in .9in 1in .8in; display: flex; flex-direction: column; gap: .9in; font-size: 32pt; line-height: 1.35; }
+  .who { display: flex; gap: .3in; align-items: center; }
+  .who .ph { width: 1.4in; height: 1.4in; padding: 0; font-size: 12pt; }
+  .who small { display: block; font-size: 22pt; font-weight: 700; color: #8A8A8A; letter-spacing: .06em; }
+  .who b { font-size: 56pt; font-weight: 600; }
+  .side h2 { font-size: 66pt; font-weight: 400; color: #31092D; margin-bottom: .2in; }
+  .flow { display: flex; flex-direction: column; gap: .35in; font-size: 22pt; }
+  .flow div { border: 2pt solid #D9D9D9; padding: .2in .3in; }
+  .flow .arr { border: 0; padding: 0 0 0 1.5in; color: #31092D; font-size: 30pt; line-height: .6; }
+  .main { background: #E1F1F4; display: flex; flex-direction: column; }
+  .band { background: #31092D; color: #fff; height: 13.6in; border-radius: 0 0 1in 1in; display: flex; align-items: center; gap: 1.2in; padding: 1in 2.5in 1in 1.9in; flex-shrink: 0; }
+  .band .ph { width: 6.2in; height: 11.4in; background: transparent; border-color: #6E4A6A; color: #C9A9C4; font-size: 26pt; flex-shrink: 0; }
+  .band h1 { font-size: 138pt; font-weight: 400; line-height: 1.2; }
+  .band h1 b { font-weight: 400; color: #6FEA9C; }
+  .hero { flex: 1; min-height: 0; padding: 1.3in 3in .6in 4.6in; display: flex; }
+  .hero .ph { flex: 1; background: rgba(255,255,255,.5); border-color: #8FB8C2; font-size: 40pt; }
+  .bottom { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 1in 1in 1.9in; font-size: 60pt; font-weight: 300; }
+  .bottom .qr { width: 3.5in; height: 3in; }
+
+</style>
+</head>
+<body>
+<main class="poster">
+  <section class="side" aria-label="Silent presenter">
+    <div class="who"><div class="ph">[Photo]</div><p><small>PRESENTER</small><b>[Your name]</b></p></div>
+    <div><h2>Background</h2><p><strong>[Who cares?]</strong> [Why your study matters, fast and brutal.]</p></div>
+    <div><h2>Methods</h2><div class="flow">
+      <div><strong>[N = 564]</strong><br>[Who took part]</div><div class="arr">&#8595;</div>
+      <div><strong>[GROUPS]</strong><br>[What each group did]</div><div class="arr">&#8595;</div>
+      <div><strong>[MEASURES]</strong><br>[What you measured, how often]</div><div class="arr">&#8595;</div>
+      <div><strong>[ANALYSIS]</strong><br>[How you tested it]</div></div></div>
+    <div><h2>Extra results</h2><p>[Assume they already read your punchline. Add a little extra detail.]</p></div>
+  </section>
+  <section class="main" aria-label="Main finding and hero figure">
+    <div class="band"><div class="ph">[Illustration or character that points at the finding]</div>
+      <h1>[Teach people <b>something cool you learned</b> in 5 seconds as they walk by.]</h1></div>
+    <div class="hero"><div class="ph">[ONE HERO FIGURE that proves the finding: big, labelled directly]</div></div>
+    <div class="bottom"><div class="qr">[QR]</div><p>[AUTHOR 1, Author 2, Author 3]</p></div>
+  </section>
+</main>
+</body>
+</html>

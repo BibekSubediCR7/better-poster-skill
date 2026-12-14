@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (December 2026)
+- Layouts rebuilt from Mike Morrison's real template files (official kit from betterposter.scienceux.org), measuring zones, sizes, fonts and colors.
+- Seven layouts: Classic Landscape, Classic Portrait, Portrait v2 (Doctors Without Borders), Presenter, Figure Hero, Data Art, plus Screen 16:9. Removed the guessed "Hero figure" and "Multiple findings" templates.
+- Added `official-templates/` with Morrison's original files (CC0), unchanged, with credit.
+- New guidance from his files: figure takeaways above every figure, anti-takeaway limitations, no color in sidebars, bold presenter first names, left-align long takeaways, QR at least 2.5 in, 28 pt minimum body text, 300 DPI, his layout FAQ and design notes.
+
 ## 1.1.0 (December 2026)
 - The skill now asks up to five optional questions before building (layout, size, audience, output, colors), shows the layout picture, and uses stated defaults for anything skipped.
 - Six layouts: Classic Landscape, Classic Portrait and Presenter (based on the official layouts at betterposter.scienceux.org), plus Hero figure, Multiple findings and Screen 16:9.

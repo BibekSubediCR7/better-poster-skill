@@ -1,0 +1,18 @@
+CC0 1.0 Universal — Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The #betterposter templates in this bundle have been dedicated to the public
+domain. To the extent possible under law, all copyright and related or
+neighboring rights have been waived.
+
+You are free to:
+- Copy, modify, distribute, and use the material, including for commercial
+  purposes, all without asking permission.
+
+Under the following terms:
+- None. There is no attribution requirement, no share-alike requirement, and
+  no restriction on commercial use. You do not need to cite anyone.
+
+Note: individual community layouts distributed elsewhere on the site may carry
+their own terms set by their authors. README.txt lists the licence that applies
+to each template included here.

@@ -4,7 +4,7 @@ A Claude skill that helps you make research posters people actually read, using 
 
 Give it your paper, abstract or results. It writes one plain-language main finding, lays out the rest of the poster around it, keeps the text sounding like you, avoids the "made by AI" look, and checks the result against a 16-point audit.
 
-> **Credit.** The #betterposter idea, its layouts and its principles come from **[Mike Morrison, PhD](https://www.youtube.com/watch?v=1RwJbhkCA58)**. This repo is an independent, unofficial skill built from his public videos, templates and interviews. It is not made or endorsed by him. If the method helps you, watch his videos and use his official templates, free under CC0, at **[betterposter.scienceux.org](https://betterposter.scienceux.org/)**.
+> **Credit.** The #betterposter idea, its layouts and its principles come from **[Mike Morrison, PhD](https://www.youtube.com/watch?v=1RwJbhkCA58)**. This repo is an independent, unofficial skill built from his public videos, interviews and official templates (which he dedicated to the public domain). It is not made or endorsed by him. If the method helps you, watch his videos and use his official templates, free under CC0, at **[betterposter.scienceux.org](https://betterposter.scienceux.org/)**.
 
 ---
 
@@ -39,20 +39,21 @@ And the four principles behind it (Generation 2, 2020):
 
 Full details: [`better-poster/references/morrison-method.md`](better-poster/references/morrison-method.md)
 
-## Six layouts to choose from
+## Seven layouts to choose from
 
-![The six poster layouts](better-poster/assets/layouts-overview.png)
+![The seven poster layouts](better-poster/assets/layouts-overview.png)
 
-| # | Layout | Shape and size | Best for |
-|---|---|---|---|
-| 1 | Classic Landscape | 54 × 36 in, 3:2 | Most research; the default |
-| 2 | Classic Portrait | A0, 33.1 × 46.8 in | Text-rich work, tall boards |
-| 3 | Presenter | Landscape, any size | Talking people through it |
-| 4 | Hero figure | Either | One figure carries the result |
-| 5 | Multiple findings | Either | 2–3 truly parallel results |
-| 6 | Screen 16:9 | 1920 × 1080 px | Virtual sessions and ePosters |
+| # | Layout | Shape and size | Best for | Based on |
+|---|---|---|---|---|
+| 1 | Classic Landscape | 54 × 36 in | Most research; the default | Morrison's original |
+| 2 | Classic Portrait | A0 | Tall boards, two main results | Morrison's official file |
+| 3 | Portrait v2 | A0 | Photo-heavy or field work | Morrison, Schäfer and Lai (Doctors Without Borders) |
+| 4 | Presenter | About 3:2, any size | Walking people through four figures | Morrison's official SVG |
+| 5 | Figure Hero | 54 × 36 in | One figure carries the result | Morrison's template pack |
+| 6 | Data Art | 54 × 36 in | One striking visualization | Morrison's template pack |
+| 7 | Screen 16:9 | 1920 × 1080 px | Virtual sessions and ePosters | Added by this skill |
 
-Layouts 1–3 are based on the three official layouts on Morrison's site, [betterposter.scienceux.org](https://betterposter.scienceux.org/), with the same names and sizes. Layouts 4 and 5 come from his Generation 2 video. The templates in this repo are original starter versions in HTML that print to PDF at true size; his own `.pptx` and `.svg` files are on his site. Wireframes and sizing rules: [`layouts.md`](better-poster/references/layouts.md).
+Layouts 1–6 were rebuilt by opening Morrison's official files from [betterposter.scienceux.org](https://betterposter.scienceux.org/) and measuring their zones, sizes, fonts and colors. His files are public domain (CC0), and the originals are included in [`official-templates/`](official-templates/). Details and wireframes: [`layouts.md`](better-poster/references/layouts.md).
 
 ## What the skill does
 
@@ -105,30 +106,32 @@ Just ask:
 ## Repo layout
 
 ```
-better-poster/
-├── SKILL.md                         the skill itself
+better-poster/                        the skill (this folder is what you install)
+├── SKILL.md
 ├── references/
-│   ├── morrison-method.md           background, versions, evidence, critiques
-│   ├── checklist.md                 16-point poster audit
-│   └── sources.md                   links to Morrison's videos, templates and studies
-│   ├── layouts.md                   the six layouts: sizes, wireframes, when to use each
+│   ├── morrison-method.md            background, versions, evidence, critiques
+│   ├── layouts.md                    the seven layouts, measured from the official files
+│   ├── checklist.md                  16-point poster audit
+│   └── sources.md                    links to Morrison's site, videos, templates and studies
 └── assets/
-    ├── layouts-overview.png         picture of all six layouts
-    ├── template-classic-landscape.html    54 × 36 in
-    ├── template-classic-portrait.html     A0
-    ├── template-presenter.html            48 × 27 in
-    ├── template-hero-figure.html          54 × 36 in
-    ├── template-multiple-findings.html    54 × 36 in
-    └── template-screen-16x9.html          1920 × 1080 px
+    ├── layouts-overview.png          picture of all seven layouts
+    ├── template-classic-landscape.html   54 × 36 in
+    ├── template-classic-portrait.html    A0
+    ├── template-portrait-v2.html         A0
+    ├── template-presenter.html           54 × 36 in
+    ├── template-figure-hero.html         54 × 36 in
+    ├── template-data-art.html            54 × 36 in
+    └── template-screen-16x9.html         1920 × 1080 px
+official-templates/                   Mike Morrison's original files (CC0), unchanged
 examples/
-└── main-finding-rewrites.md         before/after title rewrites
+└── main-finding-rewrites.md          before/after title rewrites
 ```
 
-## Starter templates
+## Templates
 
-Each layout has an editable HTML template in [`better-poster/assets/`](better-poster/assets/). Open one in Chrome or Edge, replace the bracketed text, change the four colors at the top to colors from your own work, then **Print → Save as PDF** (margins: none, background graphics: on). The PDF comes out at true poster size, ready for a print shop.
+**HTML (works anywhere):** each layout has an editable template in [`better-poster/assets/`](better-poster/assets/). Open one in Chrome or Edge, replace the bracketed text, swap the placeholder boxes for your figures, then **Print → Save as PDF** (margins: none, background graphics: on). The PDF comes out at true poster size; ask the print shop for 300 DPI.
 
-These are original templates, not Morrison's files. For PowerPoint or Illustrator versions, use his official templates at [betterposter.scienceux.org](https://betterposter.scienceux.org/).
+**PowerPoint, Keynote, Illustrator, Figma:** use Morrison's originals in [`official-templates/`](official-templates/), or get the newest versions and other languages from [his site](https://betterposter.scienceux.org/). Tip from his landscape file: download it and open it on your computer to see the right colors and fonts.
 
 ![Preview of the screen template](docs/template-preview.png)
 
@@ -145,9 +148,10 @@ Ideas, fixes and examples are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Credits
 
 - **Mike Morrison, PhD**: creator of #betterposter, its layouts and its principles. [Official site and templates](https://betterposter.scienceux.org/), [Generation 1 video](https://www.youtube.com/watch?v=1RwJbhkCA58), [Generation 2 video](https://www.youtube.com/watch?v=SYk29tnxASs).
+- **Rieke Schäfer and Michael Lai**: co-authors, with Morrison, of the Doctors Without Borders portrait template.
 - Community work this skill learned from: the APA, Cochrane, MIT CommLab (#evenbetterposter), the LaTeX template authors, and the researchers who studied the format. Full list in [CREDITS.md](CREDITS.md).
 - Skill written by **[Bibek Subedi](https://github.com/BibekSubediCR7)**.
 
 ## License
 
-The skill text and templates in this repo are under the [MIT License](LICENSE). Mike Morrison's official templates are not included here; they are free under CC0 on [his site](https://betterposter.scienceux.org/). His videos remain under their own terms.
+The skill text and the HTML templates are under the [MIT License](LICENSE). The files in [`official-templates/`](official-templates/) are Mike Morrison's (with Rieke Schäfer and Michael Lai for the Doctors Without Borders portrait), dedicated to the public domain under CC0 1.0. His videos remain under their own terms.
