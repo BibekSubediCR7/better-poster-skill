@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout viewer · better-poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: Lato, "Segoe UI", system-ui, sans-serif; background: #3A3A3A; color: #fff; }
+  .bar { height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #1E1E1E; flex-wrap: nowrap; overflow-x: auto; }
+  .bar a, .bar button, .bar select { font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 2px solid #777; padding: 6px 12px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .bar select { background: #1E1E1E; }
+  .bar .home { border: 0; padding-left: 0; }
+  .bar .info { color: #BDBDBD; font-weight: 400; font-size: 14px; white-space: nowrap; margin-left: auto; }
+  .bar button[aria-pressed="true"] { background: #FFC20E; color: #1E1E1E; border-color: #FFC20E; }
+  .stage { position: absolute; top: 58px; left: 0; right: 0; bottom: 0; overflow: auto; }
+  .frame { transform-origin: 0 0; background: #fff; box-shadow: 0 0 0 1px #555; }
+  iframe { border: 0; display: block; }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Viewer controls">
+  <a class="home" href="./">← All layouts</a>
+  <label for="pick" style="position:absolute;left:-9999px">Layout</label>
+  <select id="pick"></select>
+  <button type="button" id="fit" aria-pressed="true">Fit</button>
+  <button type="button" id="actual" aria-pressed="false">100%</button>
+  <a id="open" target="_blank" rel="noopener">Full size / Save as PDF</a>
+  <span class="info" id="info"></span>
+</nav>
+<div class="stage" id="stage"><div class="frame" id="frame"><iframe id="f" title="Poster template"></iframe></div></div>
+
+<script src="layouts.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const pick = document.getElementById('pick');
+  LAYOUTS.forEach(l => { const o = document.createElement('option'); o.value = l.id; o.textContent = l.name; pick.appendChild(o); });
+  let current = LAYOUTS.find(l => l.id === params.get('t')) || LAYOUTS[0];
+  let mode = 'fit';
+  const frame = document.getElementById('frame'), f = document.getElementById('f'), stage = document.getElementById('stage');
+
+  function load() {
+    pick.value = current.id;
+    const src = 'better-poster/assets/template-' + current.id + '.html';
+    f.src = src; f.width = current.w; f.height = current.h;
+    document.getElementById('open').href = src;
+    document.title = current.name + ' · better-poster';
+    document.getElementById('info').textContent = current.size + ' · ' + current.based;
+    layout();
+  }
+  function layout() {
+    const pad = 24;
+    const s = mode === 'fit' ? Math.min((stage.clientWidth - pad * 2) / current.w, (stage.clientHeight - pad * 2) / current.h) : 1;
+    frame.style.transform = 'scale(' + s + ')';
+    frame.style.width = current.w + 'px'; frame.style.height = current.h + 'px';
+    const left = Math.max(pad, (stage.clientWidth - current.w * s) / 2);
+    const top = Math.max(pad, (stage.clientHeight - current.h * s) / 2);
+    frame.style.position = 'absolute'; frame.style.left = left + 'px'; frame.style.top = top + 'px';
+    // keep the scroll area the size of the scaled poster
+    stage.style.setProperty('--h', (current.h * s + top * 2) + 'px');
+  }
+  pick.addEventListener('change', () => { current = LAYOUTS.find(l => l.id === pick.value); history.replaceState(null, '', '?t=' + current.id); load(); });
+  document.getElementById('fit').addEventListener('click', e => { mode = 'fit'; setPressed(e.target); layout(); });
+  document.getElementById('actual').addEventListener('click', e => { mode = 'actual'; setPressed(e.target); layout(); });
+  function setPressed(btn) { document.querySelectorAll('#fit,#actual').forEach(b => b.setAttribute('aria-pressed', b === btn)); }
+  window.addEventListener('resize', layout);
+  load();
+</script>
+</body>
+</html>

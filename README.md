@@ -2,6 +2,8 @@
 
 A Claude skill that helps you make research posters people actually read, using **Mike Morrison's #betterposter method**.
 
+**Try the layouts live: https://bibeksubedicr7.github.io/better-poster-skill/**
+
 Give it your paper, abstract or results. It writes one plain-language main finding, lays out the rest of the poster around it, keeps the text sounding like you, avoids the "made by AI" look, and checks the result against a 16-point audit.
 
 > **Credit.** The #betterposter idea, its layouts and its principles come from **[Mike Morrison, PhD](https://www.youtube.com/watch?v=1RwJbhkCA58)**. This repo is an independent, unofficial skill built from his public videos, interviews and official templates (which he dedicated to the public domain). It is not made or endorsed by him. If the method helps you, watch his videos and use his official templates, free under CC0, at **[betterposter.scienceux.org](https://betterposter.scienceux.org/)**.

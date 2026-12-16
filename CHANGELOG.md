@@ -1,5 +1,8 @@
 # Changelog
 
+## Website (December 2026)
+- Added a GitHub Pages site (`index.html`, `viewer.html`, `layouts.js`, `docs/previews/`): every layout can be viewed live, scaled to fit a laptop or phone, filtered by landscape, portrait or screen, opened at full size or saved as a PDF.
+
 ## 1.2.0 (December 2026)
 - Layouts rebuilt from Mike Morrison's real template files (official kit from betterposter.scienceux.org), measuring zones, sizes, fonts and colors.
 - Seven layouts: Classic Landscape, Classic Portrait, Portrait v2 (Doctors Without Borders), Presenter, Figure Hero, Data Art, plus Screen 16:9. Removed the guessed "Hero figure" and "Multiple findings" templates.
