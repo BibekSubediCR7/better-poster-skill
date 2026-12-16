@@ -1,5 +1,8 @@
 # Changelog
 
+## Release v1.2.0 (16 December 2026)
+- Published as a GitHub release with `better-poster.zip` attached. Download it from the Releases page.
+
 ## Website (December 2026)
 - Added a GitHub Pages site (`index.html`, `viewer.html`, `layouts.js`, `docs/previews/`): every layout can be viewed live, scaled to fit a laptop or phone, filtered by landscape, portrait or screen, opened at full size or saved as a PDF.
 
