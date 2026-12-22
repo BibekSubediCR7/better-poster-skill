@@ -1,7 +1,7 @@
 // Shared list of layouts for index.html and viewer.html.
 window.LAYOUTS = [
   { id: "classic-landscape", name: "Classic Landscape", size: "54 × 36 in", w: 5184, h: 3456, shape: "landscape",
-    best: "Most research. The original #betterposter and the default.",
+    best: "Most research. The original #betterposter.",
     based: "Mike Morrison's original", official: "official-templates/classic-landscape-v1-en.pptx" },
   { id: "classic-portrait", name: "Classic Portrait", size: "A0 · 33.1 × 46.8 in", w: 3179, h: 4494, shape: "portrait",
     best: "Tall boards. Two main results, methods and a limitation.",
@@ -9,8 +9,11 @@ window.LAYOUTS = [
   { id: "portrait-v2", name: "Portrait v2", size: "A0 · 33.1 × 46.8 in", w: 3179, h: 4494, shape: "portrait",
     best: "Tall boards with photos or field work. Takeaway above every figure.",
     based: "Morrison, Rieke Schäfer and Michael Lai (Doctors Without Borders)", official: "official-templates/doctors-without-borders-portrait-v2-en.pptx" },
-  { id: "presenter", name: "Presenter", size: "54 × 36 in (any size)", w: 5184, h: 3456, shape: "landscape",
-    best: "Standing and walking people through four figures.",
+  { id: "presenter", name: "Presenter", size: "54 × 36 in", w: 5184, h: 3456, shape: "landscape",
+    best: "A big finding, then method and results to talk through.",
+    based: "Morrison's template pack", official: "official-templates/classic-landscape-v1-en.pptx" },
+  { id: "presenter-4up", name: "Presenter, four figures", size: "54 × 36 in (any size)", w: 5184, h: 3456, shape: "landscape",
+    best: "Several results, each with its own takeaway.",
     based: "Morrison's official SVG", official: "official-templates/presenter-v1-en.svg" },
   { id: "figure-hero", name: "Figure Hero", size: "54 × 36 in", w: 5184, h: 3456, shape: "landscape",
     best: "One figure carries the result.",

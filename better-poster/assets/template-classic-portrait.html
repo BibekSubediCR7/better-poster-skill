@@ -16,6 +16,9 @@
   3. Size: A0, 841 x 1189 mm (33.1 x 46.8 in). To change it, edit @page size AND .poster width/height together.
   4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
      The PDF comes out at true print size. Print shops: 300 DPI.
+  5. Look (colors and fonts): the values you see are the official ones, with a few darkened for contrast. To change them all at once, add a rule such as
+     :root { --bp-bg:#...; --bp-on:#...; --bp-accent:#...; --bp-tint:#...; --bp-ink:#...; --bp-head:"Font"; --bp-body:"Font"; --bp-w:500; --bp-wb:800; }
+     Ready-made looks are in looks.json.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -25,15 +28,19 @@
   html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .poster { width: 841mm; height: 1189mm; margin: 0 auto; position: relative; overflow: hidden; }
   h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .poster section, .poster section > div { min-width: 0; }
+  .ph { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+  .ph img, .ph svg { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
   .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
   .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
 
-  .poster { width: 841mm; height: 1189mm; display: flex; flex-direction: column; font-family: Inter, "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
-  .band { background: #262626; color: #fff; height: 8.3in; padding: 1.3in 2.6in 0 1.95in; flex-shrink: 0; }
-  .band h1 { font-size: 113pt; font-weight: 800; line-height: 1.25; }
+  .poster { width: 841mm; height: 1189mm; display: flex; flex-direction: column; font-family: var(--bp-body, Inter), "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
+  .band { background: var(--bp-bg, #262626); color: var(--bp-on, #fff); height: 8.3in; padding: 1.3in 2.6in 0 1.95in; flex-shrink: 0; }
+  .band h1 { font-size: 113pt; font-family: var(--bp-head, inherit); font-weight: var(--bp-w, 800); line-height: 1.25; }
+  .band h1 b { font-weight: var(--bp-wb, 800); color: var(--bp-accent, inherit); }
   .body { flex: 1; min-height: 0; padding: .7in 1.7in 0 1.95in; display: flex; flex-direction: column; gap: .75in; font-size: 42pt; line-height: 1.5; }
   .title { font-size: 62pt; font-style: italic; font-weight: 300; }
-  .box { background: #F2F2F2; padding: .55in .45in; }
+  .box { background: var(--bp-tint, #F2F2F2); padding: .55in .45in; }
   .results { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3in; }
   .results p { font-size: 42pt; line-height: 1.45; margin-bottom: .3in; min-height: 2.6in; }
   .card { height: 7.4in; background: #fff; border: 2pt solid #E6E6E6; padding: .5in; display: flex; }
@@ -44,32 +51,32 @@
   .methods { height: 9.2in; border: 2pt solid #E6E6E6; padding: .6in; display: grid; grid-template-columns: 1fr 1fr; gap: 1in; font-size: 36pt; }
   .step { display: flex; flex-direction: column; gap: .3in; }
   .step p { display: flex; gap: .3in; align-items: flex-start; }
-  .num { background: #262626; color: #fff; width: 1in; height: 1in; border-radius: .15in; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+  .num { background: var(--bp-bg, #262626); color: var(--bp-on, #fff); width: 1in; height: 1in; border-radius: .15in; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
   .step .ph { flex: 1; }
-  .foot { background: #262626; color: #fff; height: 3.64in; flex-shrink: 0; margin-top: .9in; display: flex; align-items: center; gap: 1in; padding: 0 1.9in; font-size: 62pt; }
+  .foot { background: var(--bp-bg, #262626); color: var(--bp-on, #fff); height: 3.64in; flex-shrink: 0; margin-top: .9in; display: flex; align-items: center; gap: 1in; padding: 0 1.9in; font-size: 62pt; }
   .foot .qr { width: 3.4in; height: 3.4in; margin-top: -1.2in; }
-  .foot .logo { margin-left: auto; width: 3.3in; height: 2.2in; background: transparent; border-color: #777; color: #aaa; font-size: 20pt; }
+  .foot .logo { margin-left: auto; width: 3.3in; height: 2.2in; background: transparent; border-color: color-mix(in srgb, var(--bp-on, #fff) 45%, transparent); color: color-mix(in srgb, var(--bp-on, #fff) 80%, transparent); font-size: 20pt; }
 
 </style>
 </head>
 <body>
 <main class="poster">
-  <header class="band"><h1>[Teach people what you learned in 5 seconds (takeaway, not title)]</h1></header>
+  <header class="band"><h1 data-bp="finding" data-fit="0.97">[Teach people what you learned in 5 seconds (takeaway, not title)]</h1></header>
   <div class="body">
-    <p class="title">[Title goes here: Investigating the dynamics of X on Y.]</p>
+    <p class="title" data-bp="title">[Title goes here: Investigating the dynamics of X on Y.]</p>
     <p class="box"><strong>Background:</strong> [One or two sentences that orient people to your study's context and problem.]</p>
     <section class="results">
-      <div><p>[Result 1: Quickly explain what the graph shows. Help people think.]</p><div class="card"><div class="ph">[Figure 1]</div></div></div>
+      <div><p>[Result 1: Quickly explain what the graph shows. Help people think.]</p><div class="card"><div class="ph" data-bp="figure">[Figure 1]</div></div></div>
       <div><p>[Result 2: Big figures are easier to skim at a distance, and more accessible.]</p><div class="card"><div class="ph">[Figure 2]</div></div></div>
     </section>
-    <div class="mhead"><h2>Methods</h2><span class="tag" style="background:#F68B1F">[Survey]</span><span class="tag" style="background:#662D91">[Longitudinal]</span></div>
+    <div class="mhead"><h2>Methods</h2><span class="tag" style="background:var(--bp-ink, #B45309)">[Survey]</span><span class="tag" style="background:var(--bp-ink, #662D91)">[Longitudinal]</span></div>
     <section class="methods">
       <div class="step"><p><span class="num">1</span><span>[What happens in step 1.]</span></p><div class="ph">[Diagram]</div></div>
       <div class="step"><p><span class="num">2</span><span>[What happens in step 2.]</span></p><div class="ph">[Diagram]</div></div>
     </section>
     <p class="box"><strong>Limitation:</strong> [An "anti-takeaway": the main threat to how far your result generalizes.]</p>
   </div>
-  <footer class="foot"><div class="qr">[QR code]</div><p><b>[First]</b> [Last], [Author 2], [Author 3]</p><div class="ph logo">[Logo]</div></footer>
+  <footer class="foot"><div class="qr">[QR code]</div><p data-bp="authors"><b>[First]</b> [Last], [Author 2], [Author 3]</p><div class="ph logo">[Logo]</div></footer>
 </main>
 </body>
 </html>

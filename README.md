@@ -41,30 +41,39 @@ And the four principles behind it (Generation 2, 2020):
 
 Full details: [`better-poster/references/morrison-method.md`](better-poster/references/morrison-method.md)
 
-## Seven layouts to choose from
+## Eight layouts to choose from
 
-![The seven poster layouts](better-poster/assets/layouts-overview.png)
+![The eight poster layouts](better-poster/assets/layouts-overview.png)
 
 | # | Layout | Shape and size | Best for | Based on |
 |---|---|---|---|---|
-| 1 | Classic Landscape | 54 × 36 in | Most research; the default | Morrison's original |
-| 2 | Classic Portrait | A0 | Tall boards, two main results | Morrison's official file |
-| 3 | Portrait v2 | A0 | Photo-heavy or field work | Morrison, Schäfer and Lai (Doctors Without Borders) |
-| 4 | Presenter | About 3:2, any size | Walking people through four figures | Morrison's official SVG |
-| 5 | Figure Hero | 54 × 36 in | One figure carries the result | Morrison's template pack |
-| 6 | Data Art | 54 × 36 in | One striking visualization | Morrison's template pack |
-| 7 | Screen 16:9 | 1920 × 1080 px | Virtual sessions and ePosters | Added by this skill |
+| 1 | Figure Hero | 54 × 36 in | One figure proves the finding | Morrison's template pack |
+| 2 | Presenter | 54 × 36 in | A finding, a method and one or two results | Morrison's template pack |
+| 3 | Presenter, four figures | About 3:2, any size | Three or four results | Morrison's official SVG |
+| 4 | Data Art | 54 × 36 in | One striking visualization | Morrison's template pack |
+| 5 | Original (Classic Landscape) | 54 × 36 in | The 2019 design | Morrison's template pack |
+| 6 | Classic Portrait | A0 | Tall boards, two main results | Morrison's official file |
+| 7 | Portrait v2 | A0 | Photo-heavy or field work | Morrison, Schäfer and Lai (Doctors Without Borders) |
+| 8 | Screen 16:9 | 1920 × 1080 px | Virtual sessions and ePosters | Added by this skill |
 
-Layouts 1–6 were rebuilt by opening Morrison's official files from [betterposter.scienceux.org](https://betterposter.scienceux.org/) and measuring their zones, sizes, fonts and colors. His files are public domain (CC0), and the originals are included in [`official-templates/`](official-templates/). Details and wireframes: [`layouts.md`](better-poster/references/layouts.md).
+Layouts 1–7 were rebuilt by opening Morrison's official files from [betterposter.scienceux.org](https://betterposter.scienceux.org/) and measuring their zones, sizes, fonts and colors. His files are public domain (CC0), and the originals are included in [`official-templates/`](official-templates/). Details and wireframes: [`layouts.md`](better-poster/references/layouts.md).
+
+## See your poster before it's built
+
+**[Try your own finding on every layout](https://bibeksubedicr7.github.io/better-poster-skill/choose.html).** Type your finding, pick a layout, pick a look, and copy your choice into the chat. When you use the skill, it fills this page with your finding and suggests a layout and a look first.
+
+![The same poster in eight looks](better-poster/assets/looks-overview.png)
+
+Each look is a set of colors and fonts matched to a feeling: calm, serious, trustworthy, hopeful, energetic, playful, urgent, or Morrison's originals. The mapping is based on color and font research, but nobody has tested these exact looks on posters. [`looks.md`](better-poster/references/looks.md) says which parts have good evidence and which don't.
 
 ## What the skill does
 
-1. **Asks a few quick questions first:** layout, size, print or screen, audience, output format and colors. It shows the layout picture with them. Every question can be skipped; it uses sensible defaults and tells you which.
+1. **Asks only what it can't guess:** print or screen, size, audience, output format, required colors. You can skip any of it.
 2. **Writes the main finding first:** 5–10 candidate sentences, scoped honestly to the evidence.
-3. **Picks one supporting figure** and says how to redraw it for distance.
-4. **Humanizes the text:** no hype words, no em dashes, no AI-style phrasing. It uses a humanizer skill if you have one.
-5. **Fills the Silent Presenter and Ammo bars.**
-6. **Designs without the AI look:** colors taken from your work, type with character, no gradients, glass effects, emoji or rounded cards everywhere.
+3. **Shows you the choices:** your finding on every layout and in every look, with a suggestion and the reason for it.
+4. **Picks one supporting figure** and says how to redraw it for distance.
+5. **Humanizes the text:** no hype words, no em dashes, no AI-style phrasing. It uses a humanizer skill if you have one.
+6. **Fills the sidebars or panels** the layout has.
 7. **Builds the poster** as PowerPoint, LaTeX, HTML/PDF, Figma, Canva steps, or plain text.
 8. **Audits it** with [`checklist.md`](better-poster/references/checklist.md).
 9. **Writes your pitches:** a 10-second and a 1-minute version.
@@ -92,7 +101,7 @@ cp -r better-poster .claude/skills/
 The skill is plain Markdown, so it works anywhere you can give an AI a file or instructions:
 
 - **Quickest:** download [`better-poster/SKILL.md`](better-poster/SKILL.md) and upload it to the chat, or paste its text, then ask for your poster. This alone is enough to get the method, the questions, the writing and design rules, and the audit. It just won't have the HTML templates and reference files.
-- **Full skill (recommended):** download `better-poster.zip` from the [Releases](../../releases) page (about 0.3 MB) and upload it. It has `SKILL.md` plus the references, checklist, layout picture and all seven templates, and fits easily under the usual 25 MB upload limit.
+- **Full skill (recommended):** download `better-poster.zip` from the [Releases](../../releases) page (about 0.6 MB) and upload it. It has `SKILL.md` plus the references, checklist, layout picture and the picker and all eight templates, and fits easily under the usual 25 MB upload limit.
 - **Not the whole repo zip:** the green **Code → Download ZIP** includes Morrison's original template files and is about 57 MB, too big for most AI chat uploads. Use it only if you want his PowerPoint and SVG files on your computer.
 - **Coding agents:** put the `better-poster/` folder in your project and point the agent to `SKILL.md` (for example in `AGENTS.md` or your rules file).
 
@@ -113,19 +122,25 @@ better-poster/                        the skill (this folder is what you install
 ├── SKILL.md
 ├── references/
 │   ├── morrison-method.md            background, versions, evidence, critiques
-│   ├── layouts.md                    the seven layouts, measured from the official files
+│   ├── layouts.md                    the layouts, measured from the official files
+│   ├── looks.md                      colors and fonts matched to the study, with evidence
 │   ├── checklist.md                  16-point poster audit
 │   └── sources.md                    links to Morrison's site, videos, templates and studies
 └── assets/
-    ├── layouts-overview.png          picture of all seven layouts
+    ├── picker.html                   choose a layout and look with your own finding
+    ├── layouts.json, looks.json      the options shown in the picker
+    ├── layouts-overview.png, looks-overview.png
     ├── template-classic-landscape.html   54 × 36 in
     ├── template-classic-portrait.html    A0
     ├── template-portrait-v2.html         A0
     ├── template-presenter.html           54 × 36 in
+    ├── template-presenter-4up.html       54 × 36 in
     ├── template-figure-hero.html         54 × 36 in
     ├── template-data-art.html            54 × 36 in
     └── template-screen-16x9.html         1920 × 1080 px
 official-templates/                   Mike Morrison's original files (CC0), unchanged
+tools/                                builds the picker from the templates
+choose.html                           the picker, on the website
 examples/
 └── main-finding-rewrites.md          before/after title rewrites
 ```

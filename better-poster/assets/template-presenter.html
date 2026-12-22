@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>Better poster: Presenter</title>
 <!--
-  better-poster starter: Presenter Layout
-  Layout follows: Presenter Layout, presenter-v1-en.svg (Mike Morrison, CC0)
+  better-poster starter: Presenter (from the pack with Figure Hero and Data Art)
+  Layout follows: Presenter, slide 3 of classic-landscape-v1-en.pptx (Mike Morrison, CC0)
   The original #betterposter templates are by Mike Morrison and are public domain (CC0 1.0).
   Official files: https://betterposter.scienceux.org/  (also in this repo's official-templates/ folder)
   This HTML version was rebuilt from those files for the better-poster skill.
@@ -13,9 +13,12 @@
   How to use:
   1. Replace every [BRACKETED] text. The headline is ONE plain-language sentence: a takeaway, not a title.
   2. Swap the placeholder boxes for your real figures (<img src="your-figure.png">).
-  3. Size: 54 x 36 in (vector original prints at any size). To change it, edit @page size AND .poster width/height together.
+  3. Size: 54 x 36 in. To change it, edit @page size AND .poster width/height together.
   4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
      The PDF comes out at true print size. Print shops: 300 DPI.
+  5. Look (colors and fonts): the values you see are the official ones, with a few darkened for contrast. To change them all at once, add a rule such as
+     :root { --bp-bg:#...; --bp-on:#...; --bp-accent:#...; --bp-tint:#...; --bp-ink:#...; --bp-head:"Font"; --bp-body:"Font"; --bp-w:500; --bp-wb:800; }
+     Ready-made looks are in looks.json.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -25,30 +28,46 @@
   html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .poster { width: 54in; height: 36in; margin: 0 auto; position: relative; overflow: hidden; }
   h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .poster section, .poster section > div { min-width: 0; }
+  .ph { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+  .ph img, .ph svg { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
   .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
   .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
 
-  .poster { width: 54in; height: 36in; display: grid; grid-template-columns: 21.5in 1fr; font-family: Inter, "Segoe UI", sans-serif; background: #fff; }
-  .left { background: #D7EEF3; padding: 2.4in 2in 2in 2.4in; display: flex; flex-direction: column; gap: 1.5in; color: #6B3A12; }
-  .left h1 { font-size: 118pt; font-weight: 400; line-height: 1.18; }
-  .left h1 b { font-weight: 400; color: #E8791F; }
-  .left .ph { flex: 1; background: rgba(255,255,255,.45); border-color: #8FB8C2; color: #4F6E76; font-size: 34pt; }
-  .right { padding: 2.2in 2.2in 1.8in 2.4in; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.6in 1.8in; }
-  .cell { display: flex; flex-direction: column; gap: .6in; min-height: 0; }
-  .cell p { font-size: 46pt; line-height: 1.3; color: #8A4B12; }
-  .cell .ph { flex: 1; font-size: 30pt; }
-  .qr { position: absolute; right: 1in; bottom: 1in; width: 3.2in; height: 3.2in; }
+  .poster { width: 54in; height: 36in; display: grid; grid-template-columns: 20.4in 1fr; grid-template-rows: minmax(0, 1fr); font-family: var(--bp-body, Inter), "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
+  .left { background: var(--bp-bg, #31092D); color: var(--bp-on, #fff); padding: 3in 1.3in 2.4in 1.4in; display: flex; flex-direction: column; gap: 1.6in; }
+  .left h1 { font-size: 125pt; font-family: var(--bp-head, inherit); font-weight: var(--bp-w, 800); line-height: 1.2; }
+  .left h1 b { font-weight: var(--bp-wb, 800); color: var(--bp-accent, #FDE69A); }
+  .left .ph { flex: 1; min-height: 0; background: color-mix(in srgb, var(--bp-on, #fff) 6%, transparent); border-color: color-mix(in srgb, var(--bp-on, #fff) 35%, transparent); color: color-mix(in srgb, var(--bp-on, #fff) 80%, transparent); font-size: 40pt; }
+  .right { padding: 1.6in 2.4in 1in 2.4in; display: grid; grid-template-rows: auto 1.1fr 1fr auto; gap: 1.1in; min-height: 0; }
+  .right h2 { font-size: 80pt; font-weight: 300; line-height: 1; color: var(--bp-ink, #1E1E1E); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4in; min-height: 0; }
+  .cell { display: flex; flex-direction: column; gap: .5in; min-height: 0; }
+  .cell p { font-size: 48pt; line-height: 1.25; }
+  .cell .ph { flex: 1; min-height: 0; font-size: 32pt; }
+  .foot { display: flex; align-items: center; gap: .8in; font-size: 56pt; }
+  .foot .qr { width: 3.2in; height: 3.2in; }
 
 </style>
 </head>
 <body>
 <main class="poster">
   <section class="left" aria-label="Main finding">
-    <h1>[Picture this:<br>Your finding in plain words with <b>the key words</b> in the accent color.]</h1>
-    <div class="ph">[Illustration of your takeaway: a drawing, photo or diagram]</div>
+    <h1 data-bp="finding" data-fit="0.5">[Teach people <b>something cool you learned</b> in 5 seconds as they walk by.]</h1>
+    <div class="ph">[Illustrate your takeaway point: a drawing, photo or diagram]</div>
   </section>
-  <section class="right" aria-label="Figures to talk through"><div class="cell"><p>[Figure 1 takeaway: what the reader should learn from it.]</p><div class="ph">[Figure 1]</div></div><div class="cell"><p>[Figure 2 takeaway: what the reader should learn from it.]</p><div class="ph">[Figure 2]</div></div><div class="cell"><p>[Figure 3 takeaway: what the reader should learn from it.]</p><div class="ph">[Figure 3]</div></div><div class="cell"><p>[Figure 4 takeaway: what the reader should learn from it.]</p><div class="ph">[Figure 4]</div></div></section>
-  <div class="qr">[QR code]</div>
+  <section class="right" aria-label="Method and results to talk through">
+    <h2>Method</h2>
+    <div class="two">
+      <div class="cell"><p>[Step 1: what happens, in one line.]</p><div class="ph">[Method diagram 1]</div></div>
+      <div class="cell"><p>[Step 2: what happens next.]</p><div class="ph">[Method diagram 2]</div></div>
+    </div>
+    <div class="two">
+      <div class="cell"><p>[Explain what the graph shows. <strong>Spoilers are good.</strong>]</p><div class="ph" data-bp="figure">[Figure 1]</div></div>
+      <div class="cell"><p>[Say what the graph shows. <strong>Help people think.</strong>]</p><div class="ph">[Figure 2]</div></div>
+    </div>
+    <div class="foot"><div class="qr">[QR code]</div><p data-bp="authors"><b>[Presenter]</b>, [Author 2], [Author 3]</p></div>
+  </section>
 </main>
 </body>
 </html>

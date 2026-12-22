@@ -16,6 +16,10 @@ The #betterposter method and its templates are the work of **Mike Morrison, PhD*
 - Q&A with the Center for Open Science: https://cos.io/blog/researcher-qa-poster-project
 - Podcasts: Everything Hertz, "Improving the scientific poster (with Mike Morrison)" (2019); PolicyViz episode 165 (2019).
 
+## Color, font and feeling
+- Bartram, Patra and Stone (2017), *Affective Color in Visualization*, CHI: https://www.tableau.com/research/publications/affective-color-visualization
+- Hazlett, Larson, Shaikh and Chaparro (2013), *Two studies on how a typeface congruent with content can enhance onscreen communication*: https://microsoft.com/en-us/research/uploads/prod/2021/06/Hazlett-Larson-Shaikh-Chaparo-2013-two-studies-on-how-a-typeface-congruent-with-content-can-enhance-onscreen-communication.pdf
+
 ## Studies and coverage
 - ScienceUX, *A step in the right direction: Billboard-style posters preferred overall at two conferences, but should include more methods and limitations*: https://scienceux.org/articles/billboard-posters-preferred
 - Inside Higher Ed (2019), on the movement and its critics: https://www.insidehighered.com/news/2019/06/24/theres-movement-better-scientific-posters-are-they-really-better

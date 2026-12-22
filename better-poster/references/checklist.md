@@ -21,9 +21,9 @@ Mark each item Pass or Fix. For each Fix, write the exact change. Start with the
 
 ## Craft
 12. Main finding at least 72 pt and body text at least 28 pt at print size? Lines under 65 characters? A takeaway over two lines left-aligned? Contrast at least 4.5:1, color never used alone, colorblind-safe colors, consistent fonts, a clear grid, enough white space?
-13. Does it match the conference's size, orientation and required elements?
+13. Does it use the layout and look the user picked, and does the look avoid claiming more than the evidence? Does it match the conference's size, orientation and required elements?
 14. Does the text pass the humanizer: no AI tells, no hype words, no em dashes?
-15. Does the design pass the "not made by AI" check: palette taken from the work, no gradients or glass effects, no rounded cards everywhere, no emoji, type with character?
+15. Does the design pass the "not made by AI" check: palette taken from the chosen look or the work, no gradients or glass effects, no rounded cards everywhere, no emoji, type with character?
 
 ## Presenting
 16. Are a 10-second and a 1-minute pitch ready, both opening with the main finding?

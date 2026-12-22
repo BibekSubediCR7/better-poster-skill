@@ -16,6 +16,9 @@
   3. Size: 54 x 36 in. To change it, edit @page size AND .poster width/height together.
   4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
      The PDF comes out at true print size. Print shops: 300 DPI.
+  5. Look (colors and fonts): the values you see are the official ones, with a few darkened for contrast. To change them all at once, add a rule such as
+     :root { --bp-bg:#...; --bp-on:#...; --bp-accent:#...; --bp-tint:#...; --bp-ink:#...; --bp-head:"Font"; --bp-body:"Font"; --bp-w:500; --bp-wb:800; }
+     Ready-made looks are in looks.json.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
@@ -25,27 +28,30 @@
   html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .poster { width: 54in; height: 36in; margin: 0 auto; position: relative; overflow: hidden; }
   h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .poster section, .poster section > div { min-width: 0; }
+  .ph { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+  .ph img, .ph svg { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
   .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
   .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
 
-  .poster { width: 54in; height: 36in; display: grid; grid-template-columns: 12.65in 1fr 10.83in; font-family: Lato, "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
+  .poster { width: 54in; height: 36in; display: grid; grid-template-columns: 12.65in 1fr 10.83in; grid-template-rows: minmax(0, 1fr); font-family: var(--bp-body, Lato), "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
   .silent { padding: 1.2in 0.9in 1in 1.1in; display: flex; flex-direction: column; gap: 0.9in; font-size: 36pt; line-height: 1.3; }
   .silent .title { font-size: 54pt; font-weight: 700; font-style: italic; line-height: 1.15; }
   .silent .title span { font-weight: 400; }
   .badge { display: flex; align-items: center; gap: .35in; }
-  .badge .icon { width: 1.8in; height: 1.75in; background: #262626; padding: .3in; }
+  .badge .icon { width: 1.8in; height: 1.75in; background: var(--bp-bg, #262626); padding: .3in; }
   .badge small { display: block; font-size: 28pt; color: #8A8A8A; letter-spacing: .03em; }
-  .badge b { background: #FFC20E; padding: 0 .08in; }
+  .badge b { background: var(--bp-tint, #FFC20E); padding: 0 .08in; }
   .silent h2 { font-size: 36pt; font-weight: 900; margin-bottom: .15in; }
-  .silent h2.red { color: #A23B3B; }
+  .silent h2.red { color: var(--bp-ink, #A23B3B); }
   .silent ol, .silent ul { padding-left: .55in; }
-  .billboard { background: #262626; color: #fff; padding: 2.2in 1.6in 1.4in 1.9in; display: flex; flex-direction: column; gap: 1.2in; }
-  .finding { font-size: 125pt; font-weight: 400; line-height: 1.35; }
-  .finding b { font-weight: 900; }
+  .billboard { background: var(--bp-bg, #262626); color: var(--bp-on, #fff); padding: 2.2in 1.6in 1.4in 1.9in; display: flex; flex-direction: column; gap: 1.2in; }
+  .finding { font-size: 125pt; font-family: var(--bp-head, inherit); font-weight: var(--bp-w, 400); line-height: 1.35; }
+  .finding b { font-weight: var(--bp-wb, 900); color: var(--bp-accent, inherit); }
   .keyfig { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .3in; align-items: center; }
-  .keyfig .ph { width: 72%; flex: 1; background: #303030; border-color: #555; color: #AFAFAF; font-size: 36pt; }
-  .keyfig p { font-size: 32pt; color: #8C8C8C; }
-  .qrrow { display: flex; align-items: center; gap: .5in; font-size: 44pt; color: #CFCFCF; line-height: 1.25; }
+  .keyfig .ph { width: 72%; flex: 1; background: color-mix(in srgb, var(--bp-on, #fff) 6%, transparent); border-color: color-mix(in srgb, var(--bp-on, #fff) 30%, transparent); color: color-mix(in srgb, var(--bp-on, #fff) 75%, transparent); font-size: 36pt; }
+  .keyfig p { font-size: 32pt; color: color-mix(in srgb, var(--bp-on, #fff) 75%, transparent); }
+  .qrrow { display: flex; align-items: center; gap: .5in; font-size: 44pt; color: color-mix(in srgb, var(--bp-on, #fff) 85%, transparent); line-height: 1.25; }
   .qrrow .qr { width: 4.1in; height: 4.1in; }
   .ammo { padding: 2in 0.9in 1in 0.9in; display: flex; flex-direction: column; gap: .4in; font-size: 44pt; line-height: 1.25; }
   .ammo h2 { font-size: 54pt; font-weight: 900; }
@@ -59,8 +65,8 @@
 <main class="poster">
   <!-- SILENT PRESENTER: no color here except inside graphs. Body text never below 28 pt. -->
   <section class="silent" aria-label="Silent presenter">
-    <p class="title">[Title:<br><span>Subtitle]</span></p>
-    <div class="badge"><div class="icon"><svg viewBox="0 0 20 20" width="100%" height="100%" aria-hidden="true"><circle cx="10" cy="7" r="4" fill="#fff"/><path d="M2 19c0-4.5 3.6-7 8-7s8 2.5 8 7z" fill="#fff"/></svg></div><p><small>PRESENTER:</small><b>[First]</b> [Last name]</p></div>
+    <p class="title" data-bp="title">[Title:<br><span>Subtitle]</span></p>
+    <div class="badge"><div class="icon"><svg viewBox="0 0 20 20" width="100%" height="100%" aria-hidden="true"><circle cx="10" cy="7" r="4" fill="var(--bp-on, #fff)"/><path d="M2 19c0-4.5 3.6-7 8-7s8 2.5 8 7z" fill="var(--bp-on, #fff)"/></svg></div><p><small>PRESENTER:</small><span data-bp="presenter"><b>[First]</b> [Last name]</span></p></div>
     <div><p><strong>BACKGROUND: [Who cares?]</strong> [Why your study matters, in the fastest, most brutal way possible.]</p></div>
     <div><h2 class="red">METHODS</h2><ol><li>[Collected what from whom]</li><li>[Tested it with what process]</li><li>[Illustrate your methods if you can]</li><li><strong>[Try a flowchart]</strong></li></ol></div>
     <div><h2>RESULTS</h2><ul><li>[Graph or table with <strong>essential results only</strong>]</li><li>[Everything else goes in the ammo bar]</li></ul></div>
@@ -68,9 +74,9 @@
 
   <!-- BILLBOARD: one plain-language sentence, left-aligned, key words bold. -->
   <section class="billboard" aria-label="Main finding">
-    <h1 class="finding">[Main finding goes here, translated into <b>plain English</b>. <b>Emphasize</b> the important words.]</h1>
-    <figure class="keyfig"><div class="ph">[Key figure, image or graphic that shows the finding]</div><p>[Visualize your findings with an image, graphic, or a key figure.]</p></figure>
-    <div class="qrrow"><div class="qr">[QR code]</div><svg width="0.9in" height="1.5in" viewBox="0 0 30 50" aria-hidden="true"><rect x="2" y="2" width="26" height="46" rx="4" fill="none" stroke="#CFCFCF" stroke-width="2.5"/><circle cx="15" cy="42" r="2" fill="#CFCFCF"/></svg><p>Take a picture to<br>download the full paper</p></div>
+    <h1 class="finding" data-bp="finding" data-fit="0.42">[Main finding goes here, translated into <b>plain English</b>. <b>Emphasize</b> the important words.]</h1>
+    <figure class="keyfig"><div class="ph" data-bp="figure">[Key figure, image or graphic that shows the finding]</div><p>[Visualize your findings with an image, graphic, or a key figure.]</p></figure>
+    <div class="qrrow"><div class="qr">[QR code]</div><svg width="0.9in" height="1.5in" viewBox="0 0 30 50" aria-hidden="true"><rect x="2" y="2" width="26" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="42" r="2" fill="currentColor"/></svg><p>Take a picture to<br>download the full paper</p></div>
   </section>
 
   <!-- AMMO BAR: for you, during conversations. "Keep it messy!" -->
@@ -78,7 +84,7 @@
     <h2>AMMO BAR</h2>
     <p><strong>[Replace with your…]</strong></p>
     <ul><li>[Extra graphs]</li><li>[Extra correlation tables]</li><li>[Extra figures]</li><li>[Extra nuance you worry about leaving out]</li></ul>
-    <p class="authors">[<b>Presenter</b>, author 2, author 3, author 4]</p>
+    <p class="authors" data-bp="authors">[<b>Presenter</b>, author 2, author 3, author 4]</p>
     <div class="ph logo">[University logo]</div>
   </section>
 </main>

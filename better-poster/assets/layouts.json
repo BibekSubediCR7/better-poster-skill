@@ -1,0 +1,10 @@
+{
+  "figure-hero":       { "name": "Figure Hero", "size": "54 x 36 in", "w": 5184, "h": 3456, "best": "One figure proves the finding." },
+  "presenter":         { "name": "Presenter", "size": "54 x 36 in", "w": 5184, "h": 3456, "best": "A big finding, then method and results to talk through." },
+  "presenter-4up":     { "name": "Presenter, four figures", "size": "54 x 36 in", "w": 5184, "h": 3456, "best": "Several results, each with its own takeaway." },
+  "data-art":          { "name": "Data Art", "size": "54 x 36 in", "w": 5184, "h": 3456, "best": "One striking picture that needs almost no words." },
+  "classic-landscape": { "name": "Original", "size": "54 x 36 in", "w": 5184, "h": 3456, "best": "The first #betterposter: finding in the middle, details at the sides." },
+  "classic-portrait":  { "name": "Classic Portrait", "size": "A0 portrait", "w": 3179, "h": 4494, "best": "Tall boards. Two main results." },
+  "portrait-v2":       { "name": "Portrait v2", "size": "A0 portrait", "w": 3179, "h": 4494, "best": "Tall boards. Photos and field work." },
+  "screen-16x9":       { "name": "Screen 16:9", "size": "1920 x 1080 px", "w": 1920, "h": 1080, "best": "Online sessions and screen sharing." }
+}

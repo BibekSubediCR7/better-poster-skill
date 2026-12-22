@@ -1,0 +1,17 @@
+{
+  "original":    { "name": "Original", "feels": "Morrison's own colors and fonts for each layout" },
+  "calm":        { "name": "Calm", "feels": "quiet, reassuring", "evidence": "good",
+    "bg": "#D3E2DF", "on": "#1D3336", "accent": "#17605C", "tint": "#EDF3F1", "ink": "#17605C", "head": "Nunito Sans", "body": "Nunito Sans", "w": 400, "wb": 800 },
+  "serious":     { "name": "Serious", "feels": "sober, weighty", "evidence": "good",
+    "bg": "#252B33", "on": "#F2F3F4", "accent": "#B9CBDD", "tint": "#ECEEF0", "ink": "#3A4C5F", "head": "Source Serif 4", "body": "Source Sans 3", "w": 400, "wb": 700 },
+  "trustworthy": { "name": "Trustworthy", "feels": "steady, clinical", "evidence": "weak",
+    "bg": "#1C4573", "on": "#FFFFFF", "accent": "#C9E0A5", "tint": "#EAF0F6", "ink": "#1C4573", "head": "IBM Plex Sans", "body": "IBM Plex Sans", "w": 400, "wb": 700 },
+  "hopeful":     { "name": "Hopeful", "feels": "good news, progress", "evidence": "mixed",
+    "bg": "#BFE3A3", "on": "#17301D", "accent": "#0F5B2B", "tint": "#F1F8EA", "ink": "#0F5B2B", "head": "Work Sans", "body": "Work Sans", "w": 400, "wb": 700 },
+  "energetic":   { "name": "Energetic", "feels": "exciting, surprising", "evidence": "mixed",
+    "bg": "#B8260B", "on": "#FFFFFF", "accent": "#FFE27A", "tint": "#FDEEE8", "ink": "#A3220A", "head": "Bricolage Grotesque", "body": "Work Sans", "w": 500, "wb": 800 },
+  "playful":     { "name": "Playful", "feels": "light, curious, fun", "evidence": "mixed",
+    "bg": "#FFD84D", "on": "#2A2410", "accent": "#0B5F4A", "tint": "#FFF8DD", "ink": "#0B5F4A", "head": "Nunito", "body": "Nunito", "w": 600, "wb": 900 },
+  "urgent":      { "name": "Urgent", "feels": "alarming, a problem to act on", "evidence": "mixed",
+    "bg": "#3B1210", "on": "#FBEFEA", "accent": "#FF9C7D", "tint": "#F5ECE9", "ink": "#96231A", "head": "Archivo", "body": "Archivo", "w": 500, "wb": 800 }
+}

@@ -2,19 +2,20 @@
 
 Mike Morrison's official #betterposter templates are free at **https://betterposter.scienceux.org/** and are dedicated to the public domain (**CC0 1.0**). The files themselves are in this repo's `official-templates/` folder. The descriptions below come from opening those files: sizes, zones, fonts and colors are measured from them.
 
-Show this menu to the user (the picture `../assets/layouts-overview.png`, or the table) before asking which layout they want. If they don't choose, pick from the "Use when" column.
+Show the layouts with the user's own finding on them (`../assets/picker.html`, see Step 3 of SKILL.md) and suggest one from the "Use when" column. Don't default to the original out of habit.
 
 | # | Layout | Shape and size | Use when | Official file | This skill's template |
 |---|---|---|---|---|---|
-| 1 | **Classic Landscape** (the original) | 54 × 36 in | Most research; the default | `classic-landscape-v1-en.pptx`, slide 6 | `template-classic-landscape.html` |
+| 1 | **Classic Landscape** (the original) | 54 × 36 in | The user wants the 2019 design, or no figure is strong enough to lead | `classic-landscape-v1-en.pptx`, slide 6 | `template-classic-landscape.html` |
 | 2 | **Classic Portrait** | A0, 33.1 × 46.8 in | Tall boards; two main results | `classic-v1-en.pptx` | `template-classic-portrait.html` |
 | 3 | **Portrait v2** (Doctors Without Borders) | A0, 33.1 × 46.8 in | Tall boards; photo-heavy or field work; most guidance built in | `doctors-without-borders-portrait-v2-en.pptx` (Morrison, Rieke Schäfer, Michael Lai) | `template-portrait-v2.html` |
-| 4 | **Presenter** | Landscape, about 3:2, vector (any size) | You'll stand and walk people through several figures | `presenter-v1-en.svg` | `template-presenter.html` |
+| 4 | **Presenter** | 54 × 36 in | A finding, a method and one or two results to talk through | `classic-landscape-v1-en.pptx`, slide 3 | `template-presenter.html` |
+| 4b | **Presenter, four figures** | Landscape, about 3:2, vector (any size) | You'll walk people through three or four results | `presenter-v1-en.svg` | `template-presenter-4up.html` |
 | 5 | **Figure Hero** | 54 × 36 in | One figure carries the result | `classic-landscape-v1-en.pptx`, slide 4 | `template-figure-hero.html` |
 | 6 | **Data Art** | 54 × 36 in | One striking visualization that needs almost no words | `classic-landscape-v1-en.pptx`, slide 5 | `template-data-art.html` |
 | 7 | **Screen 16:9** (this skill) | 1920 × 1080 px | Virtual sessions, screen sharing, ePosters | (none) | `template-screen-16x9.html` |
 
-The landscape `.pptx` is a 32-slide pack: the four layouts on slides 3–6 (it calls them Presenter, Figure Hero, Data Art and Original), then design tips, a gallery, community mods, translations, QR code help, the research behind the design, and a FAQ. Note: the pack's "Presenter" slide (left takeaway panel, method and two figures on the right) is a sibling of the website's Presenter SVG; the skill's Presenter template follows the SVG.
+The landscape `.pptx` is a 32-slide pack: the four layouts on slides 3–6 (it calls them Presenter, Figure Hero, Data Art and Original), then design tips, a gallery, community mods, translations, QR code help, the research behind the design, and a FAQ. The website also has a separate Presenter SVG with four figures; the skill includes both.
 
 ---
 
@@ -89,7 +90,21 @@ Guidance written into this file:
 - Limitations: include an **anti-takeaway** that names the key threat to generalizability ("Sample size was pretty small and mostly horses").
 - You can't add something without making something else smaller; leave nice-to-know detail for the paper and link to it with the QR code.
 
-## 4. Presenter (official SVG)
+## 4. Presenter
+54 × 36 in, slide 3 of the landscape pack. Colors in the file: dark plum `#31092D` panel, yellow `#FDE69A` key words.
+```
++-----------------+--------------------------------+
+| Your finding,   | Method                         |
+| key words in    | [step 1]        [step 2]       |
+| an accent color |                                |
+|                 | takeaway 1      takeaway 2     |
+| [illustration   | [figure 1]      [figure 2]     |
+|  of the finding]| QR   authors                   |
++-----------------+--------------------------------+
+```
+The presenter stands beside it and talks from left to right.
+
+## 4b. Presenter, four figures (official SVG)
 Landscape, viewBox 1195 × 812 (about 3:2), vector, prints at any size. Edit in Illustrator, Inkscape or Figma.
 ```
 +--------------------+-----------------------------+

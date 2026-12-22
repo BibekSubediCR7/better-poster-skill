@@ -16,6 +16,9 @@
   3. Size: 54 x 36 in. To change it, edit @page size AND .poster width/height together.
   4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
      The PDF comes out at true print size. Print shops: 300 DPI.
+  5. Look (colors and fonts): the values you see are the official ones, with a few darkened for contrast. To change them all at once, add a rule such as
+     :root { --bp-bg:#...; --bp-on:#...; --bp-accent:#...; --bp-tint:#...; --bp-ink:#...; --bp-head:"Font"; --bp-body:"Font"; --bp-w:500; --bp-wb:800; }
+     Ready-made looks are in looks.json.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500&display=swap" rel="stylesheet">
@@ -25,22 +28,25 @@
   html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .poster { width: 54in; height: 36in; margin: 0 auto; position: relative; overflow: hidden; }
   h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .poster section, .poster section > div { min-width: 0; }
+  .ph { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+  .ph img, .ph svg { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
   .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
   .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
 
-  .poster { width: 54in; height: 36in; background: #0B0B0B; color: #fff; font-family: "Oswald", "Bebas Neue", "Arial Narrow", sans-serif; display: flex; flex-direction: column; padding: 1.6in 6.7in 1.6in 7.3in; gap: .9in; }
-  h1 { font-size: 200pt; font-weight: 500; line-height: 1; text-align: center; letter-spacing: .01em; }
-  .art { flex: 1; min-height: 0; background: #1A1A1A; border-color: #444; color: #9A9A9A; font-size: 44pt; }
-  .credit { display: flex; justify-content: flex-end; align-items: center; gap: .8in; font-size: 80pt; font-weight: 300; color: #BDBDBD; text-align: right; line-height: 1.1; }
+  .poster { width: 54in; height: 36in; background: var(--bp-bg, #0B0B0B); color: var(--bp-on, #fff); font-family: var(--bp-head, "Oswald"), "Bebas Neue", "Arial Narrow", sans-serif; display: flex; flex-direction: column; padding: 1.6in 6.7in 1.6in 7.3in; gap: .9in; }
+  h1 { font-size: 200pt; font-weight: var(--bp-wb, 500); line-height: 1; text-align: center; letter-spacing: .01em; }
+  .art { flex: 1; min-height: 0; background: color-mix(in srgb, var(--bp-on, #fff) 6%, transparent); border-color: color-mix(in srgb, var(--bp-on, #fff) 28%, transparent); color: color-mix(in srgb, var(--bp-on, #fff) 75%, transparent); font-size: 44pt; }
+  .credit { display: flex; justify-content: flex-end; align-items: center; gap: .8in; font-size: 80pt; font-weight: 300; color: color-mix(in srgb, var(--bp-on, #fff) 80%, transparent); text-align: right; line-height: 1.1; }
   .credit .qr { width: 2.6in; height: 2.6in; font-size: 14pt; }
 
 </style>
 </head>
 <body>
 <main class="poster">
-  <h1>[What the picture shows, with dates or units]</h1>
-  <div class="ph art">[ONE striking data visualization that fills the poster and needs almost no words]</div>
-  <div class="credit"><p>[AUTHOR NAME]<br>[YOURSITE.ORG]</p><div class="qr">[QR]</div></div>
+  <h1 data-bp="finding" data-fit="0.3">[What the picture shows, with dates or units]</h1>
+  <div class="ph art" data-bp="figure">[ONE striking data visualization that fills the poster and needs almost no words]</div>
+  <div class="credit"><p data-bp="authors">[AUTHOR NAME]<br>[YOURSITE.ORG]</p><div class="qr">[QR]</div></div>
 </main>
 </body>
 </html>

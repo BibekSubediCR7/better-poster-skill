@@ -16,6 +16,9 @@
   3. Size: 1920 x 1080 px. To change it, edit @page size AND .poster width/height together.
   4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
      The PDF comes out at true print size. Print shops: 300 DPI.
+  5. Look (colors and fonts): the values you see are the official ones, with a few darkened for contrast. To change them all at once, add a rule such as
+     :root { --bp-bg:#...; --bp-on:#...; --bp-accent:#...; --bp-tint:#...; --bp-ink:#...; --bp-head:"Font"; --bp-body:"Font"; --bp-w:500; --bp-wb:800; }
+     Ready-made looks are in looks.json.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
@@ -25,24 +28,27 @@
   html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .poster { width: 1920px; height: 1080px; margin: 0 auto; position: relative; overflow: hidden; }
   h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .poster section, .poster section > div { min-width: 0; }
+  .ph { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+  .ph img, .ph svg { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
   .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
   .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
 
-  .poster { width: 1920px; height: 1080px; display: grid; grid-template-columns: 430px 1fr 380px; font-family: Lato, "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
+  .poster { width: 1920px; height: 1080px; display: grid; grid-template-columns: 430px 1fr 380px; grid-template-rows: minmax(0, 1fr); font-family: var(--bp-body, Lato), "Segoe UI", sans-serif; color: #1E1E1E; background: #fff; }
   .silent { padding: 44px 34px 34px 40px; display: flex; flex-direction: column; gap: 26px; font-size: 18px; line-height: 1.35; }
   .silent .title { font-size: 26px; font-weight: 700; font-style: italic; line-height: 1.15; }
   .silent .title span { font-weight: 400; }
   .silent h2 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
-  .silent h2.red { color: #A23B3B; }
+  .silent h2.red { color: var(--bp-ink, #A23B3B); }
   .silent ol, .silent ul { padding-left: 22px; }
-  .billboard { background: #262626; color: #fff; padding: 70px 60px 44px 70px; display: flex; flex-direction: column; gap: 34px; }
-  .finding { font-size: 56px; font-weight: 400; line-height: 1.3; }
-  .finding b { font-weight: 900; }
+  .billboard { background: var(--bp-bg, #262626); color: var(--bp-on, #fff); padding: 70px 60px 44px 70px; display: flex; flex-direction: column; gap: 34px; }
+  .finding { font-size: 56px; font-family: var(--bp-head, inherit); font-weight: var(--bp-w, 400); line-height: 1.3; }
+  .finding b { font-weight: var(--bp-wb, 900); color: var(--bp-accent, inherit); }
   .keyfig { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
-  .keyfig .ph { width: 76%; flex: 1; background: #303030; border-color: #555; color: #AFAFAF; font-size: 18px; padding: 12px; border-width: 2px; }
-  .keyfig p { font-size: 15px; color: #8C8C8C; }
-  .links { font-size: 20px; color: #CFCFCF; }
-  .links a { color: #fff; font-weight: 700; }
+  .keyfig .ph { width: 76%; flex: 1; background: color-mix(in srgb, var(--bp-on, #fff) 6%, transparent); border-color: color-mix(in srgb, var(--bp-on, #fff) 30%, transparent); color: color-mix(in srgb, var(--bp-on, #fff) 75%, transparent); font-size: 18px; padding: 12px; border-width: 2px; }
+  .keyfig p { font-size: 15px; color: color-mix(in srgb, var(--bp-on, #fff) 75%, transparent); }
+  .links { font-size: 20px; color: color-mix(in srgb, var(--bp-on, #fff) 85%, transparent); }
+  .links a { color: inherit; font-weight: 700; }
   .ammo { padding: 60px 34px 34px 34px; display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.3; }
   .ammo h2 { font-size: 24px; font-weight: 900; }
   .ammo ul { padding-left: 24px; }
@@ -53,22 +59,22 @@
 <body>
 <main class="poster">
   <section class="silent" aria-label="Silent presenter">
-    <p class="title">[Title:<br><span>Subtitle]</span></p>
-    <p><strong>PRESENTER:</strong> [Your name]</p>
+    <p class="title" data-bp="title">[Title:<br><span>Subtitle]</span></p>
+    <p><strong>PRESENTER:</strong> <span data-bp="presenter">[Your name]</span></p>
     <p><strong>BACKGROUND: [Who cares?]</strong> [Why your study matters, fast.]</p>
     <div><h2 class="red">METHODS</h2><ol><li>[Collected what from whom]</li><li>[Tested it with what process]</li><li>[A small flowchart if you can]</li></ol></div>
     <div><h2>RESULTS</h2><ul><li>[Essential results only]</li><li>[Everything else in the ammo bar]</li></ul></div>
     <div><h2>LIMITATION</h2><p>[The main threat to generalizing]</p></div>
   </section>
   <section class="billboard" aria-label="Main finding">
-    <h1 class="finding">[Main finding in <b>plain English</b>. <b>Emphasize</b> the important words.]</h1>
-    <figure class="keyfig"><div class="ph">[Key figure that shows the finding]</div><p>[One-line note on what the figure shows]</p></figure>
+    <h1 class="finding" data-bp="finding" data-fit="0.42">[Main finding in <b>plain English</b>. <b>Emphasize</b> the important words.]</h1>
+    <figure class="keyfig"><div class="ph" data-bp="figure">[Key figure that shows the finding]</div><p>[One-line note on what the figure shows]</p></figure>
     <p class="links">Full paper: <a href="#">[doi.org/your-paper]</a> · Code: <a href="#">[github.com/you/repo]</a></p>
   </section>
   <section class="ammo" aria-label="Ammo bar">
     <h2>AMMO BAR</h2>
     <ul><li>[Extra graphs]</li><li>[Extra tables]</li><li>[Extra figures]</li><li>[Extra nuance]</li></ul>
-    <p class="authors">[<b>Presenter</b>, author 2, author 3]<br>[Contact]</p>
+    <p class="authors" data-bp="authors">[<b>Presenter</b>, author 2, author 3]<br>[Contact]</p>
   </section>
 </main>
 </body>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (unreleased)
+Suggested by Mike Morrison after he tested the skill.
+- **Visual picker.** See your own finding on every layout and in every look before anything is built (`assets/picker.html`, and `choose.html` on the website).
+- **Layout choice.** The skill now suggests a layout from the content instead of defaulting to the original. The questions table in SKILL.md was broken, so some questions could be missed; fixed.
+- **New layout:** Presenter from Morrison's template pack. The earlier Presenter is now "Presenter, four figures" (`template-presenter-4up.html`).
+- **Eight looks** that match colors and fonts to the feeling of the finding, with the evidence and its limits in `references/looks.md`.
+- Templates can be recolored with a few CSS variables. Large figures no longer push the layout past the page edge. The QR code no longer overlaps figure 4, and three colors were darkened for contrast.
+
 ## Release v1.2.0 (16 December 2026)
 - Published as a GitHub release with `better-poster.zip` attached. Download it from the Releases page.
 

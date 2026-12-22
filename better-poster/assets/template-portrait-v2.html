@@ -16,6 +16,9 @@
   3. Size: A0, 841 x 1189 mm (33.1 x 46.8 in). To change it, edit @page size AND .poster width/height together.
   4. Chrome or Edge > Print > Save as PDF > Margins: None > Background graphics: on.
      The PDF comes out at true print size. Print shops: 300 DPI.
+  5. Look (colors and fonts): the values you see are the official ones, with a few darkened for contrast. To change them all at once, add a rule such as
+     :root { --bp-bg:#...; --bp-on:#...; --bp-accent:#...; --bp-tint:#...; --bp-ink:#...; --bp-head:"Font"; --bp-body:"Font"; --bp-w:500; --bp-wb:800; }
+     Ready-made looks are in looks.json.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
@@ -25,18 +28,22 @@
   html, body { margin: 0; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .poster { width: 841mm; height: 1189mm; margin: 0 auto; position: relative; overflow: hidden; }
   h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  .poster section, .poster section > div { min-width: 0; }
+  .ph { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+  .ph img, .ph svg { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
   .ph { background: #EFEFEF; border: 2pt dashed #B9B9B9; color: #6B6B6B; display: grid; place-items: center; text-align: center; padding: .4in; }
   .qr { background: #fff; color: #555; border: 3pt solid #fff; outline: 2pt dashed #888; display: grid; place-items: center; text-align: center; font-size: 20pt; flex-shrink: 0; }
 
-  .poster { width: 841mm; height: 1189mm; display: flex; flex-direction: column; font-family: "Noto Sans", "Atkinson Hyperlegible", sans-serif; color: #1E1E1E; background: #fff; }
-  .band { background: #010A1D; color: #fff; height: 8.3in; padding: 2in 2.6in 0 1.87in; position: relative; flex-shrink: 0; }
-  .band h1 { font-size: 105pt; font-weight: 800; line-height: 1.2; }
+  .poster { width: 841mm; height: 1189mm; display: flex; flex-direction: column; font-family: var(--bp-body, "Noto Sans"), "Atkinson Hyperlegible", sans-serif; color: #1E1E1E; background: #fff; }
+  .band { background: var(--bp-bg, #010A1D); color: var(--bp-on, #fff); height: 8.3in; padding: 2in 2.6in 0 1.87in; position: relative; flex-shrink: 0; }
+  .band h1 { font-size: 105pt; font-family: var(--bp-head, inherit); font-weight: var(--bp-w, 800); line-height: 1.2; }
+  .band h1 b { font-weight: var(--bp-wb, 800); color: var(--bp-accent, inherit); }
   .band .num { position: absolute; top: .35in; right: .6in; font-size: 54pt; }
   .body { flex: 1; min-height: 0; padding: .9in 1.7in 0 1.87in; display: flex; flex-direction: column; gap: .8in; font-size: 36pt; line-height: 1.5; }
-  .box { background: #F1F1F1; padding: .55in .5in; }
+  .box { background: var(--bp-tint, #F1F1F1); padding: .55in .5in; }
   .box .title { font-size: 40pt; font-weight: 700; font-style: italic; line-height: 1.4; margin-bottom: .3in; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6in; }
-  .take { border-left: .1in solid #2366F9; padding-left: .3in; font-size: 30pt; font-weight: 700; line-height: 1.35; margin-bottom: .3in; min-height: 1.3in; }
+  .take { border-left: .1in solid var(--bp-ink, #2366F9); padding-left: .3in; font-size: 30pt; font-weight: 700; line-height: 1.35; margin-bottom: .3in; min-height: 1.3in; }
   .fig { height: 7.4in; }
   .cap { font-size: 22pt; line-height: 1.45; margin-top: .3in; }
   .mh { display: flex; align-items: center; gap: .4in; }
@@ -47,20 +54,20 @@
   .three .take { font-size: 24pt; min-height: 1.1in; }
   .three .ph { height: 3.9in; }
   .arrow { padding-top: 3in; color: #A1A6B1; font-size: 60pt; text-align: center; }
-  .foot { background: #A1A6B1; color: #fff; height: 3.64in; flex-shrink: 0; margin-top: .9in; display: flex; align-items: center; gap: .8in; padding: 0 1.2in 0 .74in; font-size: 54pt; }
+  .foot { background: var(--bp-bg, #A1A6B1); color: var(--bp-on, #1E1E1E); height: 3.64in; flex-shrink: 0; margin-top: .9in; display: flex; align-items: center; gap: .8in; padding: 0 1.2in 0 .74in; font-size: 54pt; }
   .foot .qr { width: 2.6in; height: 2.6in; }
-  .foot .logo { margin-left: auto; width: 7.5in; height: 1.9in; background: transparent; border-color: #fff; color: #fff; font-size: 22pt; }
+  .foot .logo { margin-left: auto; width: 7.5in; height: 1.9in; background: transparent; border-color: currentColor; color: inherit; font-size: 22pt; }
 
 </style>
 </head>
 <body>
 <main class="poster">
-  <header class="band"><span class="num">[#01]</span><h1>[Key takeaway of your study in a short, plain-language headline]</h1></header>
+  <header class="band"><span class="num">[#01]</span><h1 data-bp="finding" data-fit="0.97">[Key takeaway of your study in a short, plain-language headline]</h1></header>
   <div class="body">
-    <div class="box"><p class="title">[Title goes here: full paper titles are too long to understand quickly, so the title is the 2nd most important text.]</p>
+    <div class="box"><p class="title" data-bp="title">[Title goes here: full paper titles are too long to understand quickly, so the title is the 2nd most important text.]</p>
       <p><strong>Background:</strong> [Not your whole intro. Just the couple of sentences from your abstract that orient people to the context and the problem.]</p></div>
     <section class="pair">
-      <div><p class="take">[Takeaway for this figure. Do: "Shows happiness going up." Don't: "Happiness over time."]</p><div class="ph fig">[Most important image or figure: people look top-left first]</div>
+      <div><p class="take">[Takeaway for this figure. Do: "Shows happiness going up." Don't: "Happiness over time."]</p><div class="ph fig" data-bp="figure">[Most important image or figure: people look top-left first]</div>
         <p class="cap"><strong>[Caption lead.]</strong> [Optional caption that explains a bit beyond the takeaway.]</p></div>
       <div><p class="take">[Giving each figure a takeaway at the top helps people understand it faster.]</p><div class="ph fig">[Key image or figure]</div>
         <p class="cap"><strong>[Caption lead.]</strong> [Photos of data collection or results are powerful and quick to read.]</p></div>
@@ -76,7 +83,7 @@
     </section>
     <p class="box"><strong>Limitations:</strong> [An "anti-takeaway" naming the key threat to generalizability, like "Sample size was pretty small and mostly horses."]</p>
   </div>
-  <footer class="foot"><div class="qr">[QR]</div><p>[Author 1], [Author 2], [Author 3]</p><div class="ph logo">[Organization logo]</div></footer>
+  <footer class="foot"><div class="qr">[QR]</div><p data-bp="authors">[Author 1], [Author 2], [Author 3]</p><div class="ph logo">[Organization logo]</div></footer>
 </main>
 </body>
 </html>

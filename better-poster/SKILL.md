@@ -9,7 +9,7 @@ A skill for making research posters the #betterposter way, the approach created 
 
 Use it whenever someone wants to make, rewrite, convert (paper → poster), or review a research poster, physical or virtual.
 
-Read `references/morrison-method.md` for the full background, `references/layouts.md` for the layout menu, and `references/checklist.md` for the audit list. Starter templates for each layout are in `assets/` (see Step 8). Morrison's own official files are free (CC0) at https://betterposter.scienceux.org/ and are copied in the repo's `official-templates/` folder.
+Read `references/morrison-method.md` for the full background, `references/layouts.md` for the layouts, `references/looks.md` for colors and fonts, and `references/checklist.md` for the audit list. Starter templates for each layout are in `assets/` (see Step 9). Morrison's own official files are free (CC0) at https://betterposter.scienceux.org/ and are copied in the repo's `official-templates/` folder.
 
 ## 1. The idea in brief
 
@@ -69,36 +69,39 @@ Material you point at during conversations: extra figures and tables, correlatio
 | Deep reader | 5 min+ | Methods, Ammo bar, the paper via QR/link, a talk with you |
 
 ### Layouts
-Seven options. Layouts 1–6 follow Morrison's official files (CC0); wireframes, measured sizes, fonts and colors are in `references/layouts.md`, and a picture of all seven is in `assets/layouts-overview.png`:
+Eight options. Sizes, wireframes and Morrison's own notes are in `references/layouts.md`.
 
-1. **Classic Landscape** (the original; 54 × 36 in): Silent Presenter | dark billboard with a left-aligned finding, key figure and QR | Ammo bar. The default.
-2. **Classic Portrait** (A0): dark takeaway band on top, title, background box, two results with takeaway lines over figures, methods with tags and numbered steps, limitation box, dark footer with QR and authors.
-3. **Portrait v2** (A0; made with Doctors Without Borders by Morrison, Rieke Schäfer and Michael Lai): navy takeaway band with poster number, title and background box, two figures each with a takeaway above, "Methods & Additional Results" with small linked figures, limitations box, footer.
-4. **Presenter** (about 3:2, vector): takeaway and an illustration in a tinted left panel; four figures on the right, each with its own takeaway sentence. For walking people through results.
-5. **Figure Hero** (54 × 36 in): narrow sidebar with presenter, background, methods flowchart and extra results; a dark band with the takeaway; one hero figure filling the rest.
-6. **Data Art** (54 × 36 in): one striking visualization, a short title, credit and QR.
-7. **Screen 16:9** (added by this skill): Classic zones at 1920 × 1080 px for virtual sessions, with links instead of QR.
+From the later part of Morrison's collection, with bigger figures:
+1. **Figure Hero** (54 × 36 in): narrow sidebar, a band with the finding, one large figure filling the rest.
+2. **Presenter** (54 × 36 in): the finding and an illustration in a colored left panel; method and two results on the right.
+3. **Presenter, four figures** (54 × 36 in): finding and illustration on the left; four figures on the right, each with its own takeaway.
+4. **Data Art** (54 × 36 in): one striking visualization, a short title, credit and QR.
+
+The 2019 design:
+5. **Original**, also called Classic Landscape (54 × 36 in): Silent Presenter | billboard with the finding, key figure and QR | Ammo bar.
+
+Portrait and screen:
+6. **Classic Portrait** (A0): takeaway band on top, two results, methods in steps, limitation, footer.
+7. **Portrait v2** (A0; by Morrison, Rieke Schäfer and Michael Lai for Doctors Without Borders): takeaway band, two figures with a takeaway above each, small linked figures, limitations.
+8. **Screen 16:9** (1920 × 1080 px; added by this skill): the Original's zones, with links instead of QR.
 
 A quote-style finding also works for case studies and qualitative work. Always check the conference's required size and orientation first.
 
 ## 3. Workflow
 
-### Step 1: Ask a few questions first (all optional)
-Before building, ask the user these questions in one go. Use a multiple-choice question tool if the agent has one (for example AskUserQuestion); otherwise ask in one short message. Show the layout menu with them: the picture `assets/layouts-overview.png` if images can be shown, else the table from `references/layouts.md`. Say they can skip any question.
+### Step 1: Get the study, and the few facts you can't guess
+You need the paper, abstract or results. If they're missing, ask for them.
 
-Skip a question if the user already answered it or attached material that answers it. Ask once; never send a second round. If they skip or don't reply, use the default and say which defaults you used.
+In the same message, ask only what the user hasn't already told you. All of it can be skipped. Use a multiple-choice question tool if there is one.
 
-| Question | Choices | Default if unanswered |
-|---|---|---|
-| 1. Which layout? | Classic Landscape · Classic Portrait · Portrait v2 · Presenter · Figure Hero · Data Art · Screen 16:9 | Classic Landscape for print; Screen 16:9 for virtual |
-| 2. Print or screen, and what size? | Conference size (ask them to paste it) · 54 × 36 in · A0 portrait · 48 × 36 in · 1920 × 1080 screen | The chosen layout's official size |
+| Question | Default if skipped |
+|---|---|
+| Print or screen, and what size does the conference want? | The chosen layout's official size |
+| Who will see it: specialists, mixed scientists, or the public? | Mixed scientists |
+| What output: PowerPoint, HTML/PDF, LaTeX, Figma, Canva steps, text only? | HTML/PDF |
+| Any colors you must use, such as your institution's? | None |
 
-If the question tool allows only four choices per question, offer the four most likely layouts (Classic Landscape, Classic Portrait, Presenter, Screen 16:9) and mention the others in the question text.
-| 3. Who is the audience? | Specialists in my subfield · Mixed scientific audience · General public | Mixed scientific audience |
-| 4. What output? | PowerPoint · LaTeX · HTML/PDF · Figma · Canva steps · Text only | HTML/PDF (or the Design/Slides tool the agent has) |
-| 5. Colors? | My institution's colors (give them) · Take them from my main figure · Choose for me | Choose from the subject and key figure (Step 7) |
-
-Also make sure you have the paper, abstract or results. That one is required: if it's missing, ask for it.
+Don't ask about layout or colors in words. Those are visual choices, so show them in Step 3.
 
 ### Step 2: Write the main finding first
 This is the real work. Draft 5–10 candidates, then refine with the user.
@@ -111,12 +114,39 @@ This is the real work. Draft 5–10 candidates, then refine with the user.
 
 See `examples/main-finding-rewrites.md` for before/after pairs.
 
-### Step 3: Pick the one supporting figure
+### Step 3: Show the choices before building
+People can't choose a poster design from its name. Show them their own finding in each option, and let them pick. **Do this before building the poster, and wait for the answer.**
+
+**First, decide what to suggest.**
+
+Layout, from the content:
+- One figure proves the finding → **Figure Hero**
+- A finding, plus a method and one or two results to talk through → **Presenter**
+- Three or four results, each with its own point → **Presenter, four figures**
+- One image or visualization that explains itself → **Data Art**
+- No strong figure, or the user wants the 2019 design → **Original**
+- The conference wants portrait → **Classic Portrait**, or **Portrait v2** if there are photos
+- Online session → **Screen 16:9**
+
+Don't fall back to Original out of habit. Many people prefer the later layouts.
+
+Look, from the finding: read `references/looks.md`, name the feeling a passer-by should have, and suggest the closest look plus one clearly different one.
+
+**Then show it, using the first of these that works for you:**
+
+1. **You can make a file or page the user can open.** Copy `assets/picker.html`, fill in the JSON in `<script id="bp-config">` (the fields are explained at the top of the file), and show it. Include `figure` with the real numbers if the key result is a simple comparison. Use `**` around the key words. The user clicks a layout and a look, presses "Copy my choice", and pastes it back.
+2. **You can only show images.** Fill in the picker the same way, take screenshots of it, and show those. If you can't run code, show `assets/layouts-overview.png` and `assets/looks-overview.png`.
+3. **You can only send links.** Send `https://bibeksubedicr7.github.io/better-poster-skill/choose.html#finding=...&layouts=figure-hero,presenter&looks=hopeful,calm` with the finding URL-encoded. The part after `#` stays in the user's browser and isn't sent to the website.
+4. **Text only.** Describe your two suggested layouts and two looks in a sentence each.
+
+Say what you suggest and why in one sentence. If the user says "you choose", or nobody is there to answer, use your suggestions and say so. If they already named a layout or look, use it and only show what's still open.
+
+### Step 4: Pick the one supporting figure
 The single chart that proves the sentence, redrawn for distance: large labels, labels on the data instead of a legend, the accent color only on the part that proves the claim, no gridlines or decoration.
 
 Every figure on the poster gets a **takeaway above it**: a sentence saying what to learn, not a label. "Shows happiness going up", not "Happiness over time" (Morrison's Portrait v2). A caption below is optional. People look at the top-left first, so the most important figure goes there in portrait layouts. Photos of data collection or results are quick to read and powerful.
 
-### Step 4: Humanize every word
+### Step 5: Humanize every word
 All copy (finding, sidebars, captions, pitch scripts) should read like the researcher wrote it. If a humanizer skill is available (for example `humanizer`), load it and apply it to every text block. Either way, apply these rules:
 - No "not X but Y" contrasts, forced groups of three, dramatic one-line closers, or "Key insight:" style labels.
 - No hype words: crucial, pivotal, novel, groundbreaking, robust, leverage, delve, unlock, landscape, comprehensive, seamless, cutting-edge.
@@ -125,27 +155,27 @@ All copy (finding, sidebars, captions, pitch scripts) should read like the resea
 - Keep the author's own names for datasets, methods and models.
 - Pitch scripts should sound spoken: contractions, short clauses.
 
-### Step 5: Fill the Silent Presenter bar
+### Step 6: Fill the Silent Presenter bar
 Background (1–2 bullets) → Question → Methods (who, what, how; a small diagram if possible) → Results (key numbers with uncertainty) → Conclusion → Limitations. If it doesn't fit, there is too much text.
 
-### Step 6: Fill the Ammo bar
+### Step 7: Fill the Ammo bar
 The 2–4 figures or tables you'll reach for in conversation, robustness checks, answers to expected questions, short references, acknowledgements, funding, contact.
 
-### Step 7: Visual design that does not look AI-generated
+### Step 8: Visual design that does not look AI-generated
 Basics:
 - Hierarchy by size: main finding ≫ section headings > body. Body text should be readable at 1–2 m at print size (a general readability rule, not Morrison's). Preview at 100%.
 - Generous white space (some guides suggest up to 40%). Align to a grid.
 - Remove logo banners, repeated titles, clip-art, full abstracts and long reference lists.
 - Text contrast at least 4.5:1. Never rely on red versus green alone.
 
-**Color comes from the work.**
+**Color comes from the work.** The look picked in Step 3 decides the palette. These rules are for custom looks and for figures.
 - Take the palette from something real: the institution's colors, the subject or country (muted), the key figure, or printed references such as journal covers, transit maps or Swiss posters.
 - One dominant color for the billboard, one neutral ground, one accent used only where the finding is. Three colors at most, plus black, white and grey.
 - Avoid default AI palettes: teal with orange, purple-to-blue gradients, navy with neon cyan, cream with clay and serif, pastel candy sets. If the palette would suit any topic, change it.
 - Flat fills only. No gradients, glows, glass effects, see-through white boxes, drop shadows or blurred blobs.
 - Slightly muted tones look designed. Fully saturated primaries look like a template.
 
-**Type with character.**
+**Type with character.** The look picked in Step 3 decides the fonts. These rules are for custom looks.
 - Morrison's own templates use Lato, Segoe UI and Noto Sans; keeping a template's font is fine. When choosing fresh, don't put Inter, Roboto, Poppins or Montserrat on everything. Pick a pairing that fits the field, such as IBM Plex Sans, Source Sans 3, Work Sans, Public Sans or Archivo for the billboard, or a serif like Source Serif 4, Literata or Fraunces for humanities and social science. For Devanagari and other scripts, use a family that covers them (Noto Sans Devanagari, Mukta, Hind).
 - Tight line spacing on the big sentence (1.05–1.15), normal on body text (1.35–1.5).
 - Emphasize with weight and color, not underlines, highlight boxes or capitals.
@@ -162,25 +192,35 @@ Basics:
 
 **Self-check:** would a viewer guess "made with AI"? Look for gradients, teal and orange or purple palettes, rounded cards everywhere, emoji or bullet icons, one generic sans font throughout, three identical columns, hype words. Fix each one.
 
-### Step 8: Build
+### Step 9: Build
 Build at the size from Step 1. HTML starter templates, rebuilt from Morrison's official files, print to PDF at true size:
 
 | Layout | HTML template | Official file (in `official-templates/` of the repo, and on his site) |
 |---|---|---|
-| Classic Landscape | `assets/template-classic-landscape.html` (54 × 36 in) | `classic-landscape-v1-en.pptx`, slide 6 |
-| Classic Portrait | `assets/template-classic-portrait.html` (A0) | `classic-v1-en.pptx` |
-| Portrait v2 | `assets/template-portrait-v2.html` (A0) | `doctors-without-borders-portrait-v2-en.pptx` |
-| Presenter | `assets/template-presenter.html` (54 × 36 in) | `presenter-v1-en.svg` |
-| Figure Hero | `assets/template-figure-hero.html` (54 × 36 in) | `classic-landscape-v1-en.pptx`, slide 4 |
-| Data Art | `assets/template-data-art.html` (54 × 36 in) | `classic-landscape-v1-en.pptx`, slide 5 |
-| Screen 16:9 | `assets/template-screen-16x9.html` (1920 × 1080 px) | (none) |
+| Figure Hero | `assets/template-figure-hero.html` | `classic-landscape-v1-en.pptx`, slide 4 |
+| Presenter | `assets/template-presenter.html` | `classic-landscape-v1-en.pptx`, slide 3 |
+| Presenter, four figures | `assets/template-presenter-4up.html` | `presenter-v1-en.svg` |
+| Data Art | `assets/template-data-art.html` | `classic-landscape-v1-en.pptx`, slide 5 |
+| Original | `assets/template-classic-landscape.html` | `classic-landscape-v1-en.pptx`, slide 6 |
+| Classic Portrait | `assets/template-classic-portrait.html` | `classic-v1-en.pptx` |
+| Portrait v2 | `assets/template-portrait-v2.html` | `doctors-without-borders-portrait-v2-en.pptx` |
+| Screen 16:9 | `assets/template-screen-16x9.html` | (none) |
+
+**Apply the chosen look** by adding one rule at the top of the template's `<style>`, with the values from `assets/looks.json` or from the user's pasted choice, and load the two fonts from Google Fonts:
+
+```css
+:root { --bp-bg:#BFE3A3; --bp-on:#17301D; --bp-accent:#0F5B2B; --bp-tint:#F1F8EA; --bp-ink:#0F5B2B;
+        --bp-head:"Work Sans"; --bp-body:"Work Sans"; --bp-w:400; --bp-wb:700; }
+```
+
+For the Original look, add nothing. Draw the figures in the same colors: gray for context, `accent` (on the big color) or `ink` (on white) for the part that proves the finding. The finished poster must match what the user picked.
 
 For PowerPoint, Keynote, Illustrator, Inkscape or Figma, use Morrison's official file for the layout and give the user the filled-in text by zone. If you can edit `.pptx` files, you can fill his file directly. Print at 300 DPI. To change a template's size, edit the `@page` size and the `.poster` width and height together. For code-built formats, render a preview image and look at it before delivering. Leave clear placeholders for real figures, links and QR codes.
 
-### Step 9: Audit
+### Step 10: Audit
 Run `references/checklist.md` and report fixes, the main finding first.
 
-### Step 10: Presenting tips
+### Step 11: Presenting tips
 - A 10-second pitch and a 1-minute pitch, both opening with the main finding.
 - Stand to the right and point to the Ammo bar while talking.
 - Ask visitors what they work on, then pitch at their level.
@@ -201,7 +241,7 @@ Morrison's own early evidence (eye tracking and conference surveys) favored his 
 
 ## 5. What to deliver
 
-1. The chosen main finding, plus 2–3 alternatives.
+1. The chosen main finding, plus 2–3 alternatives, and the layout and look used.
 2. All poster text by zone: Billboard, Silent Presenter, Ammo bar, link/QR target.
 3. The built poster at the right size, previewed.
 4. Notes on how the key figure was redrawn.

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your poster</title>
+<meta name="claude:search" content="A visual chooser for research posters. Type a main finding, see it on eight #betterposter layouts and in eight color and font looks, then copy the choice as text. White page with poster thumbnails on the left and a large preview on the right. Also called a poster template picker.">
+<meta name="color-scheme" content="light">
+<!--
+  Visual picker for the better-poster skill. Built by tools/build_picker.py from the real templates
+  and looks.json, so every preview is the actual template with your finding on it.
+
+  For agents: fill the JSON in <script id="bp-config"> below, then show this page to the user.
+  Nothing else needs editing. All fields are optional.
+    finding   the main finding, **bold** around the key words
+    title, authors, presenter
+    figure    { "unit": "%", "bars": [ {"label":"Reminder","value":74,"key":true}, {"label":"No reminder","value":61} ] }
+              real numbers only; leave it out to show an empty figure box
+    suggestLayouts  ["figure-hero","presenter"]   best first
+    suggestLooks    ["hopeful","calm"]            best first
+    why       one sentence saying why these are suggested
+    customLooks  { "mylab": { "name":"My lab", "feels":"...", "bg":"#..","on":"#..","accent":"#..","tint":"#..","ink":"#..","head":"Lato","body":"Lato","w":400,"wb":900 } }
+  The same fields finding, title, authors, layouts, looks also work after # in the web address.
+-->
+<style>
+/*FONTS*/
+  :root { color-scheme: light; --line:#D5D5D5; --muted:#575757; --ink:#1E1E1E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 Lato, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
+  h1 { font-size: 30px; line-height: 1.2; font-weight: 900; margin: 0 0 6px; }
+  h2 { font-size: 20px; font-weight: 900; margin: 0 0 4px; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .page { max-width: 1500px; margin: 0 auto; padding: 28px 24px 120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; }
+  .edit { margin: 20px 0 28px; }
+  .edit label { font-weight: 700; display: block; margin-bottom: 4px; }
+  .edit textarea { width: 100%; font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid #8A8A8A; border-radius: 4px; resize: vertical; min-height: 76px; }
+  .group { margin-bottom: 30px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px 14px; margin-top: 14px; }
+  .opt { font: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .shot { width: 100%; background: #ECECEC; outline: 1px solid var(--line); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .opt:hover .shot { outline: 2px solid #777; }
+  .opt[aria-pressed="true"] .shot { outline: 4px solid var(--ink); }
+  .opt:focus-visible { outline: 3px solid #1C4573; outline-offset: 4px; }
+  .opt b { font-weight: 900; }
+  .opt small { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .opt .sug { font-weight: 700; color: var(--ink); }
+  .frame { position: relative; flex: none; overflow: hidden; }
+  .frame > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .big { position: sticky; top: 20px; align-self: start; }
+  .big .shot { margin: 0 0 14px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; padding: 12px 24px; display: flex; gap: 16px; align-items: center; justify-content: center; z-index: 5; }
+  .bar button { font: inherit; font-weight: 900; background: #FFC20E; color: var(--ink); border: 0; border-radius: 4px; padding: 11px 20px; cursor: pointer; white-space: nowrap; }
+  .bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #out { width: 100%; font: 13px/1.45 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 10px; height: 150px; resize: vertical; color: var(--ink); background: #FAFAFA; }
+  details { margin-top: 4px; } summary { cursor: pointer; font-weight: 700; }
+  .foot { font-size: 14px; margin-top: 18px; }
+  @media (max-width: 900px) { .page { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 130px; } .big { position: static; order: 3; } .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar { padding: 10px 14px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <h1>Choose your poster</h1>
+    <p class="muted" id="why">Pick a layout, then a look. Every preview uses your own finding.</p>
+    <div class="edit"><label for="finding">Your main finding</label>
+      <textarea id="finding" spellcheck="true"></textarea>
+      <p class="muted" style="font-size:14px">Put **two stars** around the key words.</p></div>
+    <div class="group"><h2>1. Layout</h2><p class="muted">How the poster is arranged.</p><div class="opts" id="layouts"></div></div>
+    <div class="group"><h2>2. Look</h2><p class="muted">Colors and fonts, by the feeling they suggest.</p><div class="opts" id="looks"></div></div>
+  </div>
+  <div class="big">
+    <div class="shot" id="big"></div>
+    <h2 id="name" aria-live="polite"></h2>
+    <p class="muted" id="desc"></p>
+    <details><summary>What gets copied</summary><textarea id="out" readonly aria-label="Your choice as text"></textarea></details>
+    <p class="foot muted">Gray boxes are where your figures go. Layouts follow Mike Morrison's #betterposter templates.</p>
+  </div>
+</div>
+<div class="bar"><span id="barname"></span><button type="button" id="copy">Copy my choice</button></div>
+
+<script type="application/json" id="bp-config">{}</script>
+<script type="application/json" id="bp-templates">/*TEMPLATES*/</script>
+<script type="application/json" id="bp-looks">/*LOOKS*/</script>
+<script>
+const read = id => JSON.parse(document.getElementById(id).textContent);
+const T = read('bp-templates'), cfg = read('bp-config'), $ = id => document.getElementById(id);
+const L = Object.assign(read('bp-looks'), cfg.customLooks || {});
+const hash = new URLSearchParams(location.hash.slice(1));
+['finding', 'title', 'authors'].forEach(k => { if (hash.get(k)) cfg[k] = hash.get(k); });
+const pickList = (key, name, all) => (hash.get(name) ? hash.get(name).split(',') : cfg[key] || []).filter(k => k in all);
+const sugLay = pickList('suggestLayouts', 'layouts', T), sugLook = pickList('suggestLooks', 'looks', L);
+const EXAMPLE = 'Your finding goes here in **one plain sentence** that people get in **5 seconds**.';
+const state = { layout: sugLay[0] || 'figure-hero', look: sugLook[0] || 'original' };
+$('finding').value = cfg.finding || EXAMPLE;
+if (cfg.why) $('why').textContent = cfg.why;
+
+function rich(el, text) {               // text only; **x** becomes <b>
+  el.textContent = '';
+  text.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
+    if (!part) return;
+    if (i % 2) { const b = document.createElement('b'); b.textContent = part; el.append(b); } else el.append(part);
+  });
+}
+const okColor = c => /^#[0-9a-f]{6}$/i.test(c || '');
+function chart(box, look) {
+  const bars = ((cfg.figure || {}).bars || []).slice(0, 8);
+  if (!bars.length) return;
+  const max = Math.max(...bars.map(b => +b.value || 0)) || 1, unit = cfg.figure.unit || '';
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), n = bars.length, w = 150 * n;
+  svg.setAttribute('viewBox', `0 0 ${w} 330`);
+  svg.setAttribute('style', 'width:100%;height:100%;min-height:0;font-weight:700;font-size:26px');
+  const add = (t, a, s) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (s != null) e.textContent = s; svg.append(e); };
+  const onDark = !!box.closest('.billboard, .art') || box.matches('.art');
+  const key = onDark ? `var(--bp-accent, #FFC20E)` : `var(--bp-ink, #1E1E1E)`;
+  bars.forEach((b, i) => {
+    const h = Math.max(2, 225 * (+b.value || 0) / max), x = i * 150 + 25;
+    add('rect', { x, y: 280 - h, width: 100, height: h, style: `fill:${b.key ? key : 'currentColor'};opacity:${b.key ? 1 : .38}` });
+    add('text', { x: x + 50, y: 270 - h, 'text-anchor': 'middle', fill: 'currentColor' }, b.value + unit);
+    add('text', { x: x + 50, y: 312, 'text-anchor': 'middle', fill: 'currentColor', style: 'font-weight:400;font-size:20px' }, b.label);
+  });
+  add('rect', { x: 0, y: 280, width: w, height: 2, fill: 'currentColor' });
+  box.textContent = ''; box.style.border = '0'; box.style.background = 'none'; box.style.color = onDark ? 'var(--bp-on, #fff)' : '#1E1E1E'; box.style.minHeight = '0'; box.append(svg);
+}
+function poster(layout, lookId, maxW, maxH) {
+  const t = T[layout], look = L[lookId], s = Math.min(maxW / t.w, maxH / t.h);
+  const frame = document.createElement('div'); frame.className = 'frame'; frame.setAttribute('aria-hidden', 'true'); frame.inert = true;
+  frame.style.width = t.w * s + 'px'; frame.style.height = t.h * s + 'px';
+  const host = document.createElement('div'); host.style.transform = `scale(${s})`; host.style.width = t.w + 'px'; host.style.height = t.h + 'px';
+  const map = { bg: 'bg', on: 'on', accent: 'accent', tint: 'tint', ink: 'ink' };
+  for (const k in map) if (okColor(look[k])) host.style.setProperty('--bp-' + k, look[k]);
+  if (look.head) host.style.setProperty('--bp-head', JSON.stringify(look.head));
+  if (look.body) host.style.setProperty('--bp-body', JSON.stringify(look.body));
+  if (look.w) { host.style.setProperty('--bp-w', +look.w); host.style.setProperty('--bp-wb', +look.wb); }
+  const root = host.attachShadow({ mode: 'open' }); root.innerHTML = t.html;     // our own template, not user text
+  const text = { finding: $('finding').value.trim() || EXAMPLE, title: cfg.title, authors: cfg.authors, presenter: cfg.presenter };
+  for (const k in text) if (text[k]) root.querySelectorAll(`[data-bp="${k}"]`).forEach(e => rich(e, text[k]));
+  root.querySelectorAll('[data-bp="figure"]').forEach(e => chart(e, look));
+  frame.append(host);
+  return frame;
+}
+function fit(frame) {                   // shrink a long finding until it fits its band
+  const h = frame.firstChild.shadowRoot.querySelector('[data-fit]'); if (!h) return;
+  const box = h.closest('.band, .billboard, .left, .poster'), cs = getComputedStyle(box);
+  const room = (box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * h.dataset.fit;
+  let size = parseFloat(getComputedStyle(h).fontSize);
+  h.style.flexShrink = h.closest('.band') ? '' : '0';
+  for (let i = 0; i < 40 && (h.offsetHeight > room || h.scrollWidth > h.clientWidth + 2); i++) h.style.fontSize = (size *= .95) + 'px';
+}
+function show(slot, layout, look, w, h) { const f = poster(layout, look, w, h); slot.replaceChildren(f); fit(f); }
+const order = (all, sug) => [...sug, ...Object.keys(all).filter(k => !sug.includes(k))];
+
+function button(parent, kind, id, title, note, suggested) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.dataset.id = id;
+  const shot = document.createElement('span'); shot.className = 'shot';
+  const cap = document.createElement('span'), n = document.createElement('b'), sm = document.createElement('small');
+  n.textContent = title;
+  if (suggested) { const g = document.createElement('span'); g.className = 'sug'; g.textContent = suggested + '. '; sm.append(g); }
+  sm.append(note); cap.append(n, sm); b.append(shot, cap);
+  b.addEventListener('click', () => { state[kind] = id; draw(kind); });
+  parent.append(b);
+}
+order(T, sugLay).forEach(k => button($('layouts'), 'layout', k, T[k].name, T[k].best, sugLay[0] === k ? 'Suggested' : sugLay.includes(k) ? 'Also fits' : ''));
+order(L, sugLook).forEach(k => button($('looks'), 'look', k, L[k].name, L[k].feels || '', sugLook[0] === k ? 'Suggested' : sugLook.includes(k) ? 'Also fits' : ''));
+
+function choice() {
+  const t = T[state.layout], l = L[state.look], lines = ['My poster choice (better-poster)', `Layout: ${t.name} (${state.layout}), ${t.size}`, `Look: ${l.name} (${state.look})`];
+  if (l.bg) lines.push(`Colors: background ${l.bg}, text on it ${l.on}, key words ${l.accent}, light panel ${l.tint}, headings and rules ${l.ink}`, `Fonts: headline ${l.head} (${l.w}, key words ${l.wb}), body ${l.body}`);
+  else lines.push('Colors and fonts: the ones already in the template');
+  lines.push(`Main finding: ${$('finding').value.trim()}`, 'Please build the poster with this layout and look.');
+  return lines.join('\n');
+}
+function draw(kind) {
+  document.querySelectorAll('#layouts .opt').forEach(b => { b.setAttribute('aria-pressed', b.dataset.id === state.layout); const s = b.firstChild; if (kind !== 'look' || !s.firstChild) { s.style.height = '150px'; show(s, b.dataset.id, 'original', s.clientWidth, 142); } });
+  document.querySelectorAll('#looks .opt').forEach(b => { b.setAttribute('aria-pressed', b.dataset.id === state.look); const s = b.firstChild; if (kind !== 'look' || !s.firstChild) { s.style.height = '150px'; show(s, state.layout, b.dataset.id, s.clientWidth, 142); } });
+  const big = $('big'); show(big, state.layout, state.look, big.clientWidth, Math.max(320, innerHeight - 250));
+  const t = T[state.layout], l = L[state.look], label = `${t.name}, ${l.name}`;
+  $('name').textContent = label; $('barname').textContent = label; $('desc').textContent = `${t.size}. ${t.best}`; $('out').value = choice();
+}
+let timer; const later = () => { clearTimeout(timer); timer = setTimeout(draw, 250); };
+$('finding').addEventListener('input', later); addEventListener('resize', later);
+$('copy').addEventListener('click', async () => {
+  const b = $('copy'); let ok = false;
+  try { await navigator.clipboard.writeText(choice()); ok = true; }
+  catch (e) { const d = document.querySelector('details'); d.open = true; $('out').select(); try { ok = document.execCommand('copy'); } catch (_) {} }
+  b.textContent = ok ? 'Copied. Paste it in your chat' : 'Select the text and copy it'; setTimeout(() => b.textContent = 'Copy my choice', 4000);
+});
+draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
+</script>
+</body>
+</html>
