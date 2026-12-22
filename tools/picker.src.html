@@ -47,15 +47,22 @@
   .opt .sug { font-weight: 700; color: var(--ink); }
   .frame { position: relative; flex: none; overflow: hidden; }
   .frame > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-  .big { position: sticky; top: 20px; align-self: start; }
+  .big { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; padding: 1px 6px 1px 1px; }
   .big .shot { margin: 0 0 14px; }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; padding: 12px 24px; display: flex; gap: 16px; align-items: center; justify-content: center; z-index: 5; }
   .bar button { font: inherit; font-weight: 900; background: #FFC20E; color: var(--ink); border: 0; border-radius: 4px; padding: 11px 20px; cursor: pointer; white-space: nowrap; }
   .bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   #out { width: 100%; font: 13px/1.45 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 10px; height: 150px; resize: vertical; color: var(--ink); background: #FAFAFA; }
   details { margin-top: 4px; } summary { cursor: pointer; font-weight: 700; }
+  .own { margin: 14px 0; }
+  .own .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
+  .own label { font-size: 14px; font-weight: 700; display: block; }
+  .own input[type=color], .own select { display: block; width: 100%; height: 44px; margin-top: 4px; font: inherit; font-size: 16px; font-weight: 400; border: 1px solid #8A8A8A; border-radius: 4px; background: #fff; color: var(--ink); padding: 4px 8px; }
+  .own textarea { display: block; width: 100%; font: inherit; font-size: 16px; font-weight: 400; min-height: 64px; margin-top: 4px; padding: 8px 10px; border: 1px solid #8A8A8A; border-radius: 4px; resize: vertical; }
+  .own button { font: inherit; font-size: 14px; background: none; border: 1px solid #8A8A8A; border-radius: 4px; padding: 10px 14px; margin-top: 10px; cursor: pointer; color: var(--ink); }
+  #warn { font-size: 14px; font-weight: 700; color: #A32016; }
   .foot { font-size: 14px; margin-top: 18px; }
-  @media (max-width: 900px) { .page { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 130px; } .big { position: static; order: 3; } .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar { padding: 10px 14px; font-size: 14px; } }
+  @media (max-width: 900px) { .page { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 130px; } .big { position: static; order: 3; max-height: none; overflow: visible; } .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar { padding: 10px 14px; font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -73,7 +80,21 @@
     <div class="shot" id="big"></div>
     <h2 id="name" aria-live="polite"></h2>
     <p class="muted" id="desc"></p>
-    <details><summary>What gets copied</summary><textarea id="out" readonly aria-label="Your choice as text"></textarea></details>
+    <details class="own" id="own"><summary>Change colors or fonts yourself</summary>
+      <div class="row">
+        <label>Main color<input type="color" id="c-bg"></label>
+        <label>Finding text<input type="color" id="c-on"></label>
+        <label>Key words<input type="color" id="c-accent"></label>
+        <label>Light panels<input type="color" id="c-tint"></label>
+        <label>Headings<input type="color" id="c-ink"></label>
+        <label>Headline font<select id="f-head"></select></label>
+        <label>Body font<select id="f-body"></select></label>
+      </div>
+      <p id="warn" role="status"></p>
+      <label>Anything else you want<textarea id="note" placeholder="Example: use our university font, make the treatment group green and the control group gray"></textarea></label>
+      <button type="button" id="reset">Undo my changes</button>
+    </details>
+    <details id="copied"><summary>What gets copied</summary><textarea id="out" readonly aria-label="Your choice as text"></textarea></details>
     <p class="foot muted">Gray boxes are where your figures go. Layouts follow Mike Morrison's #betterposter templates.</p>
   </div>
 </div>
@@ -91,6 +112,7 @@ const hash = new URLSearchParams(location.hash.slice(1));
 const pickList = (key, name, all) => (hash.get(name) ? hash.get(name).split(',') : cfg[key] || []).filter(k => k in all);
 const sugLay = pickList('suggestLayouts', 'layouts', T), sugLook = pickList('suggestLooks', 'looks', L);
 const EXAMPLE = 'Your finding goes here in **one plain sentence** that people get in **5 seconds**.';
+const own = {}, FONTS = /*FONTLIST*/;
 const state = { layout: sugLay[0] || 'figure-hero', look: sugLook[0] || 'original' };
 $('finding').value = cfg.finding || EXAMPLE;
 if (cfg.why) $('why').textContent = cfg.why;
@@ -122,8 +144,8 @@ function chart(box, look) {
   add('rect', { x: 0, y: 280, width: w, height: 2, fill: 'currentColor' });
   box.textContent = ''; box.style.border = '0'; box.style.background = 'none'; box.style.color = onDark ? 'var(--bp-on, #fff)' : '#1E1E1E'; box.style.minHeight = '0'; box.append(svg);
 }
-function poster(layout, lookId, maxW, maxH) {
-  const t = T[layout], look = L[lookId], s = Math.min(maxW / t.w, maxH / t.h);
+function poster(layout, lookId, maxW, maxH, changes) {
+  const t = T[layout], look = Object.assign({}, L[lookId], changes), s = Math.min(maxW / t.w, maxH / t.h);
   const frame = document.createElement('div'); frame.className = 'frame'; frame.setAttribute('aria-hidden', 'true'); frame.inert = true;
   frame.style.width = t.w * s + 'px'; frame.style.height = t.h * s + 'px';
   const host = document.createElement('div'); host.style.transform = `scale(${s})`; host.style.width = t.w + 'px'; host.style.height = t.h + 'px';
@@ -147,7 +169,7 @@ function fit(frame) {                   // shrink a long finding until it fits i
   h.style.flexShrink = h.closest('.band') ? '' : '0';
   for (let i = 0; i < 40 && (h.offsetHeight > room || h.scrollWidth > h.clientWidth + 2); i++) h.style.fontSize = (size *= .95) + 'px';
 }
-function show(slot, layout, look, w, h) { const f = poster(layout, look, w, h); slot.replaceChildren(f); fit(f); }
+function show(slot, layout, look, w, h, changes) { const f = poster(layout, look, w, h, changes); slot.replaceChildren(f); fit(f); }
 const order = (all, sug) => [...sug, ...Object.keys(all).filter(k => !sug.includes(k))];
 
 function button(parent, kind, id, title, note, suggested) {
@@ -157,23 +179,50 @@ function button(parent, kind, id, title, note, suggested) {
   n.textContent = title;
   if (suggested) { const g = document.createElement('span'); g.className = 'sug'; g.textContent = suggested + '. '; sm.append(g); }
   sm.append(note); cap.append(n, sm); b.append(shot, cap);
-  b.addEventListener('click', () => { state[kind] = id; draw(kind); });
+  b.addEventListener('click', () => { state[kind] = id; if (kind === 'look') for (const k in own) delete own[k]; draw(kind); });
   parent.append(b);
 }
 order(T, sugLay).forEach(k => button($('layouts'), 'layout', k, T[k].name, T[k].best, sugLay[0] === k ? 'Suggested' : sugLay.includes(k) ? 'Also fits' : ''));
 order(L, sugLook).forEach(k => button($('looks'), 'look', k, L[k].name, L[k].feels || '', sugLook[0] === k ? 'Suggested' : sugLook.includes(k) ? 'Also fits' : ''));
 
+const COLORS = { bg: 'main color', on: 'finding text', accent: 'key words', tint: 'light panels', ink: 'headings' };
+const current = k => {                  // your change, else the look, else the template's own value
+  if (own[k] || L[state.look][k]) return own[k] || L[state.look][k];
+  const m = T[state.layout].html.match(new RegExp(`--bp-${k}\\s*,\\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}|"[^"]+"|'[^']+'|[A-Z][\\w ]*)`));
+  const v = m ? m[1].replace(/["']/g, '') : k === 'on' ? '#FFFFFF' : k === 'accent' ? current('on') : k === 'tint' ? '#F2F2F2' : /head|body/.test(k) ? '' : '#1E1E1E';
+  return /^#...$/.test(v) ? '#' + [...v.slice(1)].map(c => c + c).join('') : v;
+};
+const lum = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+function syncOwn() {
+  for (const k in COLORS) $('c-' + k).value = current(k).toLowerCase();
+  for (const k of ['head', 'body']) $('f-' + k).value = own[k] || L[state.look][k] || '';
+  const bad = [['on', 'bg'], ['accent', 'bg'], ['ink', 'tint']].filter(([a, b]) => (own[a] || own[b]) && contrast(current(a), current(b)) < 4.5).map(([a, b]) => `${COLORS[a]} on ${COLORS[b]}`);
+  $('warn').textContent = bad.length ? `Hard to read from a distance: ${bad.join(', ')}. Try a darker or lighter color.` : '';
+}
+const redrawBig = () => { const b = $('big'); show(b, state.layout, state.look, b.clientWidth, Math.max(320, innerHeight - 250), own); syncOwn(); $('out').value = choice(); };
+for (const k in COLORS) $('c-' + k).addEventListener('input', e => { own[k] = e.target.value; redrawBig(); });
+for (const k of ['head', 'body']) {
+  $('f-' + k).append(new Option("Template's own", ''), ...FONTS.map(f => new Option(f, f)));
+  $('f-' + k).addEventListener('change', e => { if (e.target.value) own[k] = e.target.value; else delete own[k]; redrawBig(); document.fonts.ready.then(redrawBig); });
+}
+$('note').addEventListener('input', () => { $('out').value = choice(); });
+$('reset').addEventListener('click', () => { for (const k in own) delete own[k]; $('note').value = ''; redrawBig(); });
+
 function choice() {
   const t = T[state.layout], l = L[state.look], lines = ['My poster choice (better-poster)', `Layout: ${t.name} (${state.layout}), ${t.size}`, `Look: ${l.name} (${state.look})`];
   if (l.bg) lines.push(`Colors: background ${l.bg}, text on it ${l.on}, key words ${l.accent}, light panel ${l.tint}, headings and rules ${l.ink}`, `Fonts: headline ${l.head} (${l.w}, key words ${l.wb}), body ${l.body}`);
   else lines.push('Colors and fonts: the ones already in the template');
+  const mine = Object.keys(own).map(k => `${COLORS[k] || (k === 'head' ? 'headline font' : 'body font')} ${own[k]}`);
+  if (mine.length) lines.push(`My own changes (use these instead of the values above): ${mine.join(', ')}`);
+  if ($('note').value.trim()) lines.push(`Also: ${$('note').value.trim()}`);
   lines.push(`Main finding: ${$('finding').value.trim()}`, 'Please build the poster with this layout and look.');
   return lines.join('\n');
 }
 function draw(kind) {
   document.querySelectorAll('#layouts .opt').forEach(b => { b.setAttribute('aria-pressed', b.dataset.id === state.layout); const s = b.firstChild; if (kind !== 'look' || !s.firstChild) { s.style.height = '150px'; show(s, b.dataset.id, 'original', s.clientWidth, 142); } });
   document.querySelectorAll('#looks .opt').forEach(b => { b.setAttribute('aria-pressed', b.dataset.id === state.look); const s = b.firstChild; if (kind !== 'look' || !s.firstChild) { s.style.height = '150px'; show(s, state.layout, b.dataset.id, s.clientWidth, 142); } });
-  const big = $('big'); show(big, state.layout, state.look, big.clientWidth, Math.max(320, innerHeight - 250));
+  const big = $('big'); show(big, state.layout, state.look, big.clientWidth, Math.max(320, innerHeight - 250), own); syncOwn();
   const t = T[state.layout], l = L[state.look], label = `${t.name}, ${l.name}`;
   $('name').textContent = label; $('barname').textContent = label; $('desc').textContent = `${t.size}. ${t.best}`; $('out').value = choice();
 }
@@ -182,7 +231,7 @@ $('finding').addEventListener('input', later); addEventListener('resize', later)
 $('copy').addEventListener('click', async () => {
   const b = $('copy'); let ok = false;
   try { await navigator.clipboard.writeText(choice()); ok = true; }
-  catch (e) { const d = document.querySelector('details'); d.open = true; $('out').select(); try { ok = document.execCommand('copy'); } catch (_) {} }
+  catch (e) { const d = $('copied'); d.open = true; $('out').select(); try { ok = document.execCommand('copy'); } catch (_) {} }
   b.textContent = ok ? 'Copied. Paste it in your chat' : 'Select the text and copy it'; setTimeout(() => b.textContent = 'Copy my choice', 4000);
 });
 draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());

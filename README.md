@@ -60,7 +60,7 @@ Layouts 1–7 were rebuilt by opening Morrison's official files from [betterpost
 
 ## See your poster before it's built
 
-**[Try your own finding on every layout](https://bibeksubedicr7.github.io/better-poster-skill/choose.html).** Type your finding, pick a layout, pick a look, and copy your choice into the chat. When you use the skill, it fills this page with your finding and suggests a layout and a look first.
+**[Try your own finding on every layout](https://bibeksubedicr7.github.io/better-poster-skill/choose.html).** Type your finding, pick a layout, pick a look, change any color or font yourself, and copy your choice into the chat. When you use the skill, it fills this page with your finding and suggests a layout and a look first.
 
 ![The same poster in eight looks](better-poster/assets/looks-overview.png)
 

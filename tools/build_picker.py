@@ -24,7 +24,7 @@ for k, l in layouts.items():
     l["html"] = re.sub(r"\n\s*", "\n", style + main)
 safe = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 out = (ROOT / "tools" / "picker.src.html").read_text(encoding="utf-8")
-out = out.replace("/*FONTS*/", css).replace("/*TEMPLATES*/", safe(layouts)).replace("/*LOOKS*/", safe(looks))
+out = out.replace("/*FONTS*/", css).replace("/*FONTLIST*/", json.dumps(sorted(FONTS))).replace("/*TEMPLATES*/", safe(layouts)).replace("/*LOOKS*/", safe(looks))
 for p in (A / "picker.html", ROOT / "choose.html"):
     p.write_text(out, encoding="utf-8")
     print(p.relative_to(ROOT), len(out) // 1024, "KB")

@@ -99,7 +99,7 @@ In the same message, ask only what the user hasn't already told you. All of it c
 | Print or screen, and what size does the conference want? | The chosen layout's official size |
 | Who will see it: specialists, mixed scientists, or the public? | Mixed scientists |
 | What output: PowerPoint, HTML/PDF, LaTeX, Figma, Canva steps, text only? | HTML/PDF |
-| Any colors you must use, such as your institution's? | None |
+| Any colors or fonts you must use or want, such as your institution's? | None |
 
 Don't ask about layout or colors in words. Those are visual choices, so show them in Step 3.
 
@@ -138,6 +138,8 @@ Look, from the finding: read `references/looks.md`, name the feeling a passer-by
 2. **You can only show images.** Fill in the picker the same way, take screenshots of it, and show those. If you can't run code, show `assets/layouts-overview.png` and `assets/looks-overview.png`.
 3. **You can only send links.** Send `https://bibeksubedicr7.github.io/better-poster-skill/choose.html#finding=...&layouts=figure-hero,presenter&looks=hopeful,calm` with the finding URL-encoded. The part after `#` stays in the user's browser and isn't sent to the website.
 4. **Text only.** Describe your two suggested layouts and two looks in a sentence each.
+
+**If the user has their own wishes, those win.** They can name a font, a color, or a color for one thing ("our university blue", "treatment green, control gray", "a serif headline"), in the picker or in plain words, before or after the poster is built. Change that part and keep the rest of the look. If they give a feeling instead ("something warmer"), show two or three versions. Point out a problem once, in a sentence, if a choice drops below 4.5:1 contrast or could mislead, offer the closest color that works, then do what they decide. If you don't have a font, say so and suggest the nearest free one. Use the same color for the same thing in every figure.
 
 Say what you suggest and why in one sentence. If the user says "you choose", or nobody is there to answer, use your suggestions and say so. If they already named a layout or look, use it and only show what's still open.
 
