@@ -144,7 +144,17 @@ Look, from the finding: read `references/looks.md`, name the feeling a passer-by
 Say what you suggest and why in one sentence. If the user says "you choose", or nobody is there to answer, use your suggestions and say so. If they already named a layout or look, use it and only show what's still open.
 
 ### Step 4: Pick the one supporting figure
-The single chart that proves the sentence, redrawn for distance: large labels, labels on the data instead of a legend, the accent color only on the part that proves the claim, no gridlines or decoration.
+Choose the figure that proves the sentence. **It comes from the user's paper. Never invent a chart, a data point or an error bar.**
+
+**Use the paper's own figure by default.** Take it at the best quality you can get: the original file from the user first, then the image or vector extracted from the PDF, then a page render at 300 DPI or more. Crop it cleanly, and don't change anything inside it that carries data. Always do this for photos, microscopy, maps, scans, gels, diagrams and complex plots.
+
+**Offer a redraw when the original won't work on a poster**, such as tiny labels, a crowded legend, low resolution or colors that clash with the look. Redraw only if you have the exact numbers from a table, the text or the user's data file. Keep the same values, units, error bars, sample sizes and an honest axis. Make the labels large and put them on the data instead of in a legend, use the accent color only on the part that proves the claim, and remove gridlines and decoration. Then check every number against the paper.
+
+**Never estimate values by looking at a picture of a chart.** If the numbers aren't written anywhere, use the original figure or ask for the data.
+
+If a figure comes from someone else's paper, credit it and tell the user to check that they may reuse it. If the paper has no figure that proves the finding and no numbers to draw one from, leave a labelled box and say what's missing.
+
+Tell the user where every figure came from: "Figure 3 from the paper, unchanged" or "Redrawn from Table 2".
 
 Every figure on the poster gets a **takeaway above it**: a sentence saying what to learn, not a label. "Shows happiness going up", not "Happiness over time" (Morrison's Portrait v2). A caption below is optional. People look at the top-left first, so the most important figure goes there in portrait layouts. Photos of data collection or results are quick to read and powerful.
 
@@ -246,7 +256,7 @@ Morrison's own early evidence (eye tracking and conference surveys) favored his 
 1. The chosen main finding, plus 2–3 alternatives, and the layout and look used.
 2. All poster text by zone: Billboard, Silent Presenter, Ammo bar, link/QR target.
 3. The built poster at the right size, previewed.
-4. Notes on how the key figure was redrawn.
+4. Where each figure came from: which figure in the paper, or which table it was redrawn from.
 5. 10-second and 1-minute pitch scripts.
 6. Audit results from the checklist.
 

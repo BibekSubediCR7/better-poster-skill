@@ -71,7 +71,7 @@ Each look is a set of colors and fonts matched to a feeling: calm, serious, trus
 1. **Asks only what it can't guess:** print or screen, size, audience, output format, required colors. You can skip any of it.
 2. **Writes the main finding first:** 5–10 candidate sentences, scoped honestly to the evidence.
 3. **Shows you the choices:** your finding on every layout and in every look, with a suggestion and the reason for it.
-4. **Picks one supporting figure** and says how to redraw it for distance.
+4. **Picks one supporting figure from your paper.** It uses your own figure by default. It redraws one only from exact numbers in your tables or data, never by guessing from a picture, and tells you which it did.
 5. **Humanizes the text:** no hype words, no em dashes, no AI-style phrasing. It uses a humanizer skill if you have one.
 6. **Fills the sidebars or panels** the layout has.
 7. **Builds the poster** as PowerPoint, LaTeX, HTML/PDF, Figma, Canva steps, or plain text.

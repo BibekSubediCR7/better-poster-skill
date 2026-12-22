@@ -9,7 +9,7 @@ Mark each item Pass or Fix. For each Fix, write the exact change. Start with the
 4. Is the finding accurate and scoped to the evidence (no overclaiming, no causal words for correlational results)?
 
 ## Evidence
-5. Is there one figure that directly supports the finding and is readable from a distance? Does every figure have a takeaway sentence above it ("Shows X going up", not "X over time")?
+5. Does every figure come from the paper, either unchanged or redrawn from exact numbers in a table or data file, with nothing estimated from a picture? Is there one figure that directly supports the finding and is readable from a distance? Does every figure have a takeaway sentence above it ("Shows X going up", not "X over time")?
 6. Does the Silent Presenter use short bullets (not paragraphs), stay under about 500 words, show the methods in a scannable way and include an anti-takeaway limitation? Is it free of color except inside figures?
 7. Does the Ammo bar hold real backup for conversations (extra figures, checks, answers to likely questions)?
 8. Is there a labelled, working, high-contrast QR code at least 2.5 × 2.5 in at eye level (print), or a clickable link (screen)? Does it lead to an accessible HTML summary, the PDF and high-resolution figures?

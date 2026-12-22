@@ -1,6 +1,9 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## 1.3.1 (unreleased)
+- Figures now come from the user's paper by default. The skill redraws a chart only from exact numbers, never estimates values from a picture, and says where each figure came from.
+
+## 1.3.0 (22 December 2026)
 Suggested by Mike Morrison after he tested the skill.
 - **Visual picker.** See your own finding on every layout and in every look before anything is built (`assets/picker.html`, and `choose.html` on the website).
 - **Your own colors and fonts.** Change them in the picker with a live preview and a contrast warning, or just say what you want, including a color for one thing in a figure.
