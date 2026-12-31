@@ -1,6 +1,6 @@
 ---
 name: better-poster
-description: Design, write, or critique academic and research conference posters using Mike Morrison's #betterposter (billboard / Poster 2.0) method. Use for any research poster, ePoster, poster audit, or paper-to-poster conversion.
+description: "Design, write, or critique academic and research conference posters using Mike Morrison's #betterposter (billboard / Poster 2.0) method. Use for any research poster, ePoster, poster audit, or paper-to-poster conversion."
 ---
 
 # Better Poster
@@ -143,18 +143,27 @@ Look, from the finding: read `references/looks.md`, name the feeling a passer-by
 
 Say what you suggest and why in one sentence. If the user says "you choose", or nobody is there to answer, use your suggestions and say so. If they already named a layout or look, use it and only show what's still open.
 
-### Step 4: Pick the one supporting figure
-Choose the figure that proves the sentence. **It comes from the user's paper. Never invent a chart, a data point or an error bar.**
+### Step 4: Pick or make the figures
+Choose the one figure that proves the sentence, plus any others the layout has room for. A poster can mix figures taken from the paper with new ones you make. **The data always comes from the user's paper or files. Never invent a chart, a data point or an error bar.**
 
-**Use the paper's own figure by default.** Take it at the best quality you can get: the original file from the user first, then the image or vector extracted from the PDF, then a page render at 300 DPI or more. Crop it cleanly, and don't change anything inside it that carries data. Always do this for photos, microscopy, maps, scans, gels, diagrams and complex plots.
+For each figure, pick the option that reads best from a few steps away:
 
-**Offer a redraw when the original won't work on a poster**, such as tiny labels, a crowded legend, low resolution or colors that clash with the look. Redraw only if you have the exact numbers from a table, the text or the user's data file. Keep the same values, units, error bars, sample sizes and an honest axis. Make the labels large and put them on the data instead of in a legend, use the accent color only on the part that proves the claim, and remove gridlines and decoration. Then check every number against the paper.
+1. **Take it from the paper** when it's a photo, microscopy image, map, scan, gel or complex plot, or a chart that is already clear at poster size. Get the best quality you can: the user's original file first, then the image or vector extracted from the PDF, then a page render at 300 DPI or more. Crop it cleanly and don't change anything that carries data.
+2. **Redraw a chart from the paper** when the original has tiny labels, a crowded legend, low resolution or clashing colors, and you have the exact numbers.
+3. **Make a new chart** when the finding rests on numbers in a table or the text and the paper has no figure for it. One simple comparison is often better on a poster than the paper's full chart.
+4. **Draw a diagram** for the method (who took part, what happened, what was measured) or a simple illustration of the finding. Use only steps the paper describes. An illustration must not look like data.
 
-**Never estimate values by looking at a picture of a chart.** If the numbers aren't written anywhere, use the original figure or ask for the data.
+For charts you redraw or make:
+- Use exact numbers from a table, the text or the user's data file. **Never estimate values by looking at a picture of a chart.** If the numbers aren't written anywhere, use the original figure or ask for the data.
+- Keep the values, units, error bars and sample sizes. Bar charts start at zero.
+- Don't leave out results that weaken the claim. If you show only part of a table, say so in the caption.
+- If you calculate something new, such as a difference or percentage, say it was calculated and show it to the user.
+- Large labels, placed on the data instead of in a legend. Accent color only on the part that proves the claim. No gridlines or decoration.
+- Check every number against the paper before delivering.
 
-If a figure comes from someone else's paper, credit it and tell the user to check that they may reuse it. If the paper has no figure that proves the finding and no numbers to draw one from, leave a labelled box and say what's missing.
+If a figure comes from someone else's paper, credit it and tell the user to check that they may reuse it. If there is no figure and no numbers for a slot, leave a labelled box and say what's missing, or choose a layout with fewer figures.
 
-Tell the user where every figure came from: "Figure 3 from the paper, unchanged" or "Redrawn from Table 2".
+Tell the user where every figure came from, for example "Figure 3 from the paper, unchanged", "Redrawn from Table 2" or "New chart from the numbers in section 4.1".
 
 Every figure on the poster gets a **takeaway above it**: a sentence saying what to learn, not a label. "Shows happiness going up", not "Happiness over time" (Morrison's Portrait v2). A caption below is optional. People look at the top-left first, so the most important figure goes there in portrait layouts. Photos of data collection or results are quick to read and powerful.
 
@@ -256,7 +265,7 @@ Morrison's own early evidence (eye tracking and conference surveys) favored his 
 1. The chosen main finding, plus 2–3 alternatives, and the layout and look used.
 2. All poster text by zone: Billboard, Silent Presenter, Ammo bar, link/QR target.
 3. The built poster at the right size, previewed.
-4. Where each figure came from: which figure in the paper, or which table it was redrawn from.
+4. Where each figure came from: which figure in the paper, or which table or section the numbers came from.
 5. 10-second and 1-minute pitch scripts.
 6. Audit results from the checklist.
 

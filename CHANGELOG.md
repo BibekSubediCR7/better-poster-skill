@@ -1,7 +1,9 @@
 # Changelog
 
-## 1.3.1 (unreleased)
-- Figures now come from the user's paper by default. The skill redraws a chart only from exact numbers, never estimates values from a picture, and says where each figure came from.
+## 1.3.1 (31 December 2026)
+- **Figures.** The skill uses figures from your paper when they read well on a poster, and redraws or makes clearer ones from the paper's exact numbers when they don't. It never estimates values from a picture, and says where each figure came from.
+- **Fixed:** the skill's description was cut off at "#betterposter", so AI tools saw only half of it and could miss when to use the skill.
+- Step-by-step instructions in the README and on the website, and a direct download link.
 
 ## 1.3.0 (22 December 2026)
 Suggested by Mike Morrison after he tested the skill.

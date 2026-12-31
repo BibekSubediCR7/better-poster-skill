@@ -2,7 +2,7 @@
 
 A Claude skill that helps you make research posters people actually read, using **Mike Morrison's #betterposter method**.
 
-**Try the layouts live: https://bibeksubedicr7.github.io/better-poster-skill/**
+**[Download the skill](https://github.com/BibekSubediCR7/better-poster-skill/releases/latest/download/better-poster.zip)** · **[How to use it](#how-to-use-it)** · **[Try your finding on a poster](https://bibeksubedicr7.github.io/better-poster-skill/choose.html)** · **[Website](https://bibeksubedicr7.github.io/better-poster-skill/)**
 
 Give it your paper, abstract or results. It writes one plain-language main finding, lays out the rest of the poster around it, keeps the text sounding like you, avoids the "made by AI" look, and checks the result against a 16-point audit.
 
@@ -71,7 +71,7 @@ Each look is a set of colors and fonts matched to a feeling: calm, serious, trus
 1. **Asks only what it can't guess:** print or screen, size, audience, output format, required colors. You can skip any of it.
 2. **Writes the main finding first:** 5–10 candidate sentences, scoped honestly to the evidence.
 3. **Shows you the choices:** your finding on every layout and in every look, with a suggestion and the reason for it.
-4. **Picks one supporting figure from your paper.** It uses your own figure by default. It redraws one only from exact numbers in your tables or data, never by guessing from a picture, and tells you which it did.
+4. **Picks or makes the figures.** It uses figures from your paper when they read well on a poster, and draws clearer ones from your exact numbers when they don't. It never guesses values from a picture, and it tells you where each figure came from.
 5. **Humanizes the text:** no hype words, no em dashes, no AI-style phrasing. It uses a humanizer skill if you have one.
 6. **Fills the sidebars or panels** the layout has.
 7. **Builds the poster** as PowerPoint, LaTeX, HTML/PDF, Figma, Canva steps, or plain text.
@@ -80,40 +80,58 @@ Each look is a set of colors and fonts matched to a feeling: calm, serious, trus
 
 It also covers virtual posters (links instead of QR codes) and answers the common objections, such as "not enough methods".
 
-## Install
+## How to use it
 
-### Claude apps (claude.ai, desktop, mobile)
-1. Download `better-poster.zip` from the [Releases](../../releases) page, or zip the `better-poster/` folder yourself.
-2. Upload it wherever your Claude app lets you add custom skills. Availability depends on your plan and your organization's settings.
+### 1. Get the skill
+**[Download better-poster.zip](https://github.com/BibekSubediCR7/better-poster-skill/releases/latest/download/better-poster.zip)** (about 0.6 MB). You don't need a GitHub account. Don't unzip it.
 
-### Claude Code
-Copy the folder into your skills directory:
+> Use this link, not the green **Code → Download ZIP** button. That one also includes Morrison's original files and is about 57 MB.
+
+### 2. Add it to your AI
+
+**Claude (web or desktop)**
+1. Make sure code execution is on: Settings → Capabilities.
+2. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**.
+3. Choose `better-poster.zip` and check that the skill is switched on.
+
+It works on free and paid plans. On a work or university account, an admin may need to allow skills. If the menus look different, see [Claude's guide](https://support.claude.com/en/articles/12512180).
+
+**Claude Code, Cursor and other coding agents**
 
 ```bash
-# personal (all projects)
-cp -r better-poster ~/.claude/skills/
-
-# or just one project
-cp -r better-poster .claude/skills/
+npx skills add BibekSubediCR7/better-poster-skill
 ```
 
-### Other AI agents and chatbots (ChatGPT, Gemini, Copilot, Cursor, and others)
-The skill is plain Markdown, so it works anywhere you can give an AI a file or instructions:
+Or copy the `better-poster/` folder into `~/.claude/skills/`.
 
-- **Quickest:** download [`better-poster/SKILL.md`](better-poster/SKILL.md) and upload it to the chat, or paste its text, then ask for your poster. This alone is enough to get the method, the questions, the writing and design rules, and the audit. It just won't have the HTML templates and reference files.
-- **Full skill (recommended):** download `better-poster.zip` from the [Releases](../../releases) page (about 0.6 MB) and upload it. It has `SKILL.md` plus the references, checklist, layout picture and the picker and all eight templates, and fits easily under the usual 25 MB upload limit.
-- **Not the whole repo zip:** the green **Code → Download ZIP** includes Morrison's original template files and is about 57 MB, too big for most AI chat uploads. Use it only if you want his PowerPoint and SVG files on your computer.
-- **Coding agents:** put the `better-poster/` folder in your project and point the agent to `SKILL.md` (for example in `AGENTS.md` or your rules file).
+**ChatGPT, Gemini, Copilot and others**
 
-## Use it
+Attach `better-poster.zip` to your chat. If the tool doesn't accept zip files, attach [`SKILL.md`](better-poster/SKILL.md) instead. You still get the method, the writing rules and the audit, but not the templates.
 
-Just ask:
+### 3. Make your poster
+1. **Start a new chat and attach your paper**, abstract or results. If you have the original figure files or data, attach those too, because they print sharper than images taken from a PDF.
+2. **Ask:** "Make a poster from this paper using the better poster method." Add the size your conference wants, if you know it.
+3. **Pick your main finding** from the sentences it suggests, or change one.
+4. **Pick a layout and a look.** It shows your finding in different designs. Click the ones you like, press **Copy my choice**, and paste it into the chat.
+5. **Check the draft.** Compare every number and figure with your paper.
+6. **Ask for changes** in plain words: "use Figure 2 from the paper", "treatment green, control gray", "shorter methods", "make the headline bigger".
+7. **Save it as a PDF.** Open the poster in Chrome or Edge, choose Print → Save as PDF, set margins to none and turn background graphics on. It comes out at full poster size.
+8. **Test before you print.** Scan the QR code with your phone, and look at the poster from across the room.
 
-- "Make a poster from this paper using the better poster method."
-- "Turn my abstract into a #betterposter for a 48×36 inch print."
+### Other things you can ask
 - "Review my poster and tell me what to fix."
 - "Write five main-finding sentences for these results."
 - "I have a 5-minute virtual poster slot. Build a 16:9 poster and a pitch."
+- "Fill Morrison's PowerPoint template instead of making a PDF."
+
+### If something goes wrong
+- **It doesn't use the skill:** say "use the better-poster skill" and check that it's switched on.
+- **It builds without showing you designs:** say "show me the layouts and looks first", or use the [picker page](https://bibeksubedicr7.github.io/better-poster-skill/choose.html) yourself and paste your choice.
+- **A figure is blurry:** attach the original image file.
+- **Anything else:** [open an issue](https://github.com/BibekSubediCR7/better-poster-skill/issues) and say which AI you used.
+
+### No AI?
+Open a template from the [website](https://bibeksubedicr7.github.io/better-poster-skill/), replace the [bracketed] text, and save it as a PDF.
 
 ## Repo layout
 
